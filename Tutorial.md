@@ -60,7 +60,7 @@ Example,
 `python make_hists.py --indir /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/ --allow_overwrite`
 
 # Combining root files
-Combining root files to use more than one input file in muonke.cpp. Here's an example assuming `2023-09-15_fix_muon_ke.tmsreco.root` is your output file and you're merging all files in `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/`. The code is using the `hadd` utility to add the TTrees inside each root file. Hadding ttree files can speed things up because there's less overhead. The `setup` command sets up `pnfs2xrootd` which isn't setup by default in the regular setup script. That's needed because you don't want to read root files directly. 
+We can combine root files to use more than one input file in muonke.cpp. Here's an example assuming `2023-09-15_fix_muon_ke.tmsreco.root` is your output file and you're merging all files in `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/`. The code is using the `hadd` utility to add the TTrees inside each root file. Hadding ttree files can speed things up because there's less overhead. The `setup` command sets up `pnfs2xrootd` which isn't setup by default in the regular setup script. That's needed because you don't want to read root files directly. 
 <pre>
 setup -j duneutil v09_78_03d01 -q e20:prof
 hadd -f /dune/data/users/kleykamp/2023-09-15_fix_muon_ke.tmsreco.root $(find /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/ -name "*root" -exec pnfs2xrootd {} \;)
@@ -70,6 +70,10 @@ hadd -f /dune/data/users/kleykamp/2023-09-15_fix_muon_ke.tmsreco.root $(find /pn
 Using xrootd is super important. It prevents overloading of the servers. You can use `pnfs2xrootd  <filename>`. First set up `pnfs2xrootd` by loading `duneutil`, which isn't set up by default.
 <pre>
 setup -j duneutil v09_78_03d01 -q e20:prof 
-pnfs2xrootd  /dune/data/users/kleykamp/2023-09-15_fix_muon_ke.tmsreco.root
+pnfs2xrootd /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_
+fix_muon_ke/tmsreco/FHC/00m/00/neutrino.0_1671124115.tmsreco.root 
+# output
+root://fndca1.fnal.gov:1094//pnfs/fnal.gov/usr/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/
+00/neutrino.0_1671124115.tmsreco.root
 </pre>
 There's also `samweb2xrootd` if you have a file in sam. See [this issue for more information.](https://github.com/DUNE/FAQ/issues/14)
