@@ -77,3 +77,18 @@ root://fndca1.fnal.gov:1094//pnfs/fnal.gov/usr/dune/persistent/users/kleykamp/nd
 00/neutrino.0_1671124115.tmsreco.root
 </pre>
 There's also `samweb2xrootd` if you have a file in sam. See [this issue for more information.](https://github.com/DUNE/FAQ/issues/14)
+
+# Example edep files to run with ConvertToTMSTree
+Simple example files edep files which are inputs to ConvertToTMSTree (these cannot be used for the plotting scripts above, which expect tmsreco.root files). The first has 1 event per spill. The second has an overlay simulation without rock samples.
+
+`/pnfs/dune/persistent/users/kleykamp/example_edep_file_with_single_event_per_spill.root`
+
+`/pnfs/dune/persistent/users/kleykamp/example_edep_file_with_overlay.root`
+
+To run more, you probably should ask production. There is [this script](https://github.com/DUNE/ND_Production/blob/main/scripts/ProcessND.py) to do it manually if it's a medium amount. Here are some files to to run over.
+
+`/pnfs/dune/persistent/users/kleykamp/nd_production_output`
+
+This one has decent statistics with 1 event per spill. 
+
+`/pnfs/dune/persistent/users/kleykamp/nd_production_output/2022-12-15_simple_spill/edep`
