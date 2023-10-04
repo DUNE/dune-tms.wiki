@@ -53,7 +53,9 @@ On a basic level, the plotting code is taking the output of the simulation and m
 * **Track** is a reconstructed line of hits done by the reco algorithms. For the TMS, we're often trying to find the muons. The muons will usually make long tracks.
 * **Occupancy** is the ratio of total energy on a track / total energy in the event. A track with a low occupancy is usually an indication that most of the energy is somewhere else in the event. So either it's an event with a lot of random energy, or there's a track that contains more of the visible energy. 
 
-Here's pseudocode how it works:
+### Pseudocode
+
+Looking at a pseudocode breakdown of the code might help with understanding how it works:
 
 <pre>
 open file and get Truth_Info and Line_Candidates TTrees
