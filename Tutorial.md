@@ -46,6 +46,8 @@ If your file is in `/pnfs`, then you need to find the path using `pnfs2xrootd`. 
 
 On a basic level, the plotting code is taking the output of the simulation and making plots for it. It does this by looping through the provided tmsreco file, and event by event adding information to the histogram. The same tmsreco file can be reused, even when cuts are adjusted.
 
+### Glossary
+
 * **Hit** One scintillator that's lit up in the simulation.
 * **Cluster** The reconstruction algorithm can group up nearby hits to create clusters. These are groups of hits that don't look track-like. Usually correspond to hits from neutrons or maybe electrons.
 * **Track** is a reconstructed line of hits done by the reco algorithms. For the TMS, we're often trying to find the muons. The muons will usually make long tracks.
