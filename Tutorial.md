@@ -40,6 +40,77 @@ Assuming you have a target root file, running on the cpp files works like this:
 
 If your file is in `/pnfs`, then you need to find the path using `pnfs2xrootd`. See xrootd section below. If you have many individual files, see "Combining root files" section below.
 
+## More about the muon ke script and how it works
+
+### Basics
+
+On a basic level, the plotting code is taking the output of the simulation and making plots for it. It does this by looping through the provided tmsreco file, and event by event adding information to the histogram. The same tmsreco file can be reused, even when cuts are adjusted.
+
+* **Hit** One scintillator that's lit up in the simulation.
+* **Cluster** The reconstruction algorithm can group up nearby hits to create clusters. These are groups of hits that don't look track-like. Usually correspond to hits from neutrons or maybe electrons.
+* **Track** is a reconstructed line of hits done by the reco algorithms. For the TMS, we're often trying to find the muons. The muons will usually make long tracks.
+* **Occupancy** is the ratio of total energy on a track / total energy in the event. A track with a low occupancy is usually an indication that most of the energy is somewhere else in the event. So either it's an event with a lot of random energy, or there's a track that contains more of the visible energy. 
+
+Here's pseudocode how it works:
+
+<pre>
+open file and get Truth_Info and Line_Candidates TTrees
+turn off all root branches, and then turn only the useful ones back on. This sometimes speeds things up
+make histograms
+for i in range(n events)
+   load event in Line_Candidates 
+   load same event in Truth_Info
+   make sure the two trees are synchronized 
+   print status every
+   
+   # Cut section
+   check that there's a muon, if not skip this event 
+   we're only using true CCmu events, check that there's a true primary muon (as opposed to muons that were created after the initial neutrino interaction). If not, skip the event
+   make sure there's at least one reconstructed line (aka track), which might be the muon. If not, skip the event.
+   
+   # Adjustable cuts section
+   check that n lines <= nLinesCut, otherwise skip event
+   check that n clusters <= nClustersCut, otherwise skip event
+   check that total cluster energy <= ClusterEnergyCut, otherwise skip event
+    
+   # Now find the best track
+   The "Find the best track" section finds the track with the highest occupancy. The highest occupancy track is most likely the muon that we're interested in.
+   
+   # Also check the track with the longest track length
+   This finds the longest track. Muons make the longest tracks compared to other particles. So, if there's a reconstructed muon, it's most likely longest track. 
+
+   # And also check longest track
+   This finds the longest track of the event by using x and z corrdinates. The previous section found the longest track by density.
+
+   Now it tracks how often the longest track by density (lon_trklen) is not the longest track by distance (longtrack).
+   Makes the reco track we use, the longest track by density.
+   So now longtrack is the index of the track we're using for our plots.
+
+   # Additional cuts
+   check if the true muon died inside the detector based on y position. If not, skip event
+   check that longtrack stops and starts inside the detector. It first looks at the z position. There are two options. AllDet=true uses the whole detector (starting at x = 11362+55*2), while AllDet=false uses only up to x=13600. The front of the detector has thinner steel so the energy resolution is higher looking only at this region.
+    It also checks that the last hit of the track is towards the end (above z = 18294-80*2). Muons make long tracks so tracks shorter than this are unlikely to be muons.
+    Finally it checks the x posiitons makes sure the first and last hit of the tracks are at least 20cm inside the TMS from the sides. This is to decrease the chances of the muon leaving.
+
+    Now it fills the occupancy hist
+    Now it applies the occupancy cut. If not, skip event
+    Now it fills the KE and KEest plots.
+
+do line fit to reco ke vs true ke plot
+plot histograms in pdf
+</pre>
+
+### Cuts
+
+* **AtLeastOneLine** Require that we reconstructed at least one line. Otherwise there's nothing to plot.
+* **CCmuOnly** Look at only true CC muons, as opposed to all possible muons.
+* **AllDet** Use whole detector or only the front region where the steel is thinner. 
+* **nLinesCut** An event with a single reco muon is going to be cleaner than an event with many tracks. So the energy resolution for events that allow only 1 reconstructed track maximum might be better at the cost of fewer muons plotted.
+* **nClustersCut** The maximum number of clusters. More clusters usually mean a dirtier event so the energy resolution is likely less.
+* **ClusterEnergyCut** The maximum energy in clusters. More energy in clusters usually mean a dirtier event so the energy resolution is likely less.
+* **OccupancyCut** The minimum occupancy the reconstructed track needs to have to be plotted in the KE plots. Higher occupancy tracks are more likely to be very pure muon events with little energy lost in other processes. So this usually gives you a better true vs reco energy, at the cost of plotting fewer muons. So it's a tradeoff.
+* There are also non-adjustible cuts within the for loop. Clearly Clarence thought they were needed, but their motivation should be understood.
+
 ## Plotting in python (Not in git yet)
 Also working on python scripts:
 <pre>
