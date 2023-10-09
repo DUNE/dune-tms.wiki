@@ -30,6 +30,13 @@ cd your_working_directory
 . setup.sh
 </pre>
 
+# Running the detector simulation and reconstruction
+For most studies, you can use existing tmsreco.root files provided by the production. However, that may not always be the case. The command to run both detector simulation and reconstruciton is `ConvertToTMSTree.exe`. It is controlled by config files in `dune-tms/config`. Here is an example of running on a single edep file.
+
+`ConvertToTMSTree.exe /pnfs/dune/persistent/users/kleykamp/example_edep_file_with_single_event_per_spill.root`
+
+To run on more files, you want to run on the grid in parallel. The official way of doing this is through the newer production code which I don't have experience with. Large samples would likely need to go through the ND production group, currently lead by Alex Booth. However, for medium-sized samples, you can use the [ProcessND.py](https://github.com/DUNE/ND_Production/blob/main/scripts/ProcessND.py) script. This script is becoming outdated but can still be used. Explanation of how to use it are on its readme and through `--help`.
+
 # Plotting
 Scripts are in
 `dune-tms/scripts`
