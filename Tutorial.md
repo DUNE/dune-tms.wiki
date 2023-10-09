@@ -31,7 +31,7 @@ cd your_working_directory
 </pre>
 
 # Running the detector simulation and reconstruction
-For most studies, you can use existing tmsreco.root files provided by the production. However, that may not always be the case. The command to run both detector simulation and reconstruciton is `ConvertToTMSTree.exe`. It is controlled by config files in `dune-tms/config`. Here is an example of running on a single edep file.
+For most studies, you can use existing tmsreco.root files provided by the production. However, that may not always be the case. The command to run both detector simulation and reconstruction is `ConvertToTMSTree.exe`. It is controlled by config files in `dune-tms/config`. Here is an example of running on a single edep file.
 
 `ConvertToTMSTree.exe /pnfs/dune/persistent/users/kleykamp/example_edep_file_with_single_event_per_spill.root`
 
