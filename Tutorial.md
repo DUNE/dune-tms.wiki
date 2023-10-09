@@ -35,7 +35,7 @@ For most studies, you can use existing tmsreco.root files provided by the produc
 
 `ConvertToTMSTree.exe /pnfs/dune/persistent/users/kleykamp/example_edep_file_with_single_event_per_spill.root`
 
-To run on more files, you want to run on the grid in parallel. The official way of doing this is through the newer production code which I don't have experience with. Large samples would likely need to go through the ND production group, currently lead by Alex Booth. However, for medium-sized samples, you can use the [ProcessND.py](https://github.com/DUNE/ND_Production/blob/main/scripts/ProcessND.py) script. This script is becoming outdated but can still be used. Explanation of how to use it are on its readme and through `--help`.
+To run on more files, you want to run on the grid in parallel. The official way of doing this is through the newer production code which I don't have experience with. Large samples would likely need to go through the ND production group, currently lead by Alex Booth. However, for medium-sized samples, you can use the [ProcessND.py](https://github.com/DUNE/ND_Production/blob/main/scripts/ProcessND.py) script. This script is becoming outdated but can still be used. Explanation of how to use it are on its readme and through `--help`. This script can also be used to run genie and edep-sim stages, but not LAr nor caf writer.
 
 # Plotting
 Scripts are in
