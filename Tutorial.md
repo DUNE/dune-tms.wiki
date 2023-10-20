@@ -131,7 +131,7 @@ plot histograms in pdf
 * **OccupancyCut** The minimum occupancy the reconstructed track needs to have to be plotted in the KE plots. Higher occupancy tracks are more likely to be very pure muon events with little energy lost in other processes. So this usually gives you a better true vs reco energy, at the cost of plotting fewer muons. So it's a tradeoff.
 * There are also non-adjustible cuts within the for loop. Clearly Clarence thought they were needed, but their motivation should be understood.
 
-## Plotting in python (Not in git yet)
+## Plotting in python 
 Also working on python scripts:
 <pre>
 python make_hists.py --help
@@ -141,14 +141,21 @@ optional arguments:
   --name NAME           The name of the output files.
   --indir INDIR         The location of the input tmsreco files
   --inlist INLIST       The input filelist
+  --filename FILENAME, -f FILENAME
+                        The input file, if you have a single file
+  --nevents NEVENTS, -n NEVENTS
+                        The maximum number of events to loop over
   --allow_overwrite, --no-allow_overwrite
                         Allow the output file to overwrite
+  --preview, --no-preview
+                        Save preview images of the histograms
 </pre>
 And
 python make_plots.py --help
 
 Example,
-`python make_hists.py --indir /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/ --allow_overwrite`
+`python make_hists.py --f /dune/data/users/kleykamp/tms_testing_files/2023-10-16_fixing_reco_everything_off_fixed_time_slicer_off_all_events.tmsreco.root --name my_file.root --allow_overwrite --preview`
+Default output will be in `/dune/data/users/$USER/dune-tms_hists`
 
 # Combining root files
 We can combine root files to use more than one input file in muonke.cpp. Here's an example assuming `2023-09-15_fix_muon_ke.tmsreco.root` is your output file and you're merging all files in `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/`. The code is using the `hadd` utility to add the TTrees inside each root file. Hadding ttree files can speed things up because there's less overhead. The `setup` command sets up `pnfs2xrootd` which isn't setup by default in the regular setup script. That's needed because you don't want to read root files directly. 
