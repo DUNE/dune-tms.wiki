@@ -158,7 +158,7 @@ Example,
 Default output will be in `/dune/data/users/$USER/dune-tms_hists`
 
 # Drawing spills
-Another thing one might do is to draw some event displays. One way to do that is with `draw_spill.py`.
+Another thing one might do is to draw some event displays. One way to do that is with `Reco/draw_spill.py` (not `TimeSlicer/draw_spill.py`).
 
 Example usage:
 `python draw_spill.py --input_filename /dune/data/users/kleykamp/tms_testing_files/2023-10-16_fixing_reco_everything_off_fixed_time_slicer_off.tmsreco.root --outdir 2023-10-16_fixing_reco/everything_off_only_true_tms_muons --only_true_tms_muons`
