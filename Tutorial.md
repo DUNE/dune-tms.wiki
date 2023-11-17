@@ -14,7 +14,6 @@ To make the dune-tms code for running ConvertToTMSTree.exe
 ConvertToTMSTree.exe runs the detector simulation and event reconstruction
 This step is not needed for plotting.
 <pre>
-cd build 
 make
 make install
 </pre>
