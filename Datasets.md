@@ -1,4 +1,12 @@
-# List of datasets:
+# List of TMS datasets:
+
+## Geometry v3:
+
+A sample made with geometry v3, using det sim. It uses a det sim and reco consistent with [this pull request](https://github.com/DUNE/dune-tms/pull/44). dune-tms code is tagged using `kleykamp_areal_density_fix_processing_2023-11-20`
+
+`/dune/data/users/kleykamp/tms_testing_files/2023-11-22/2023-11-20_areal_density_fix_processing_geom_v_1.0.3.root`
+
+Edep sim input files for this dataset are `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.3`.
 
 ## Geometry v2: 
 
@@ -35,3 +43,15 @@ Full differences between geometry versions in [changelog](https://github.com/DUN
 * Geometry v1 - Has serious plane overlap. Probably shouldn't use.
 
 Geometries located in `/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/`.
+
+***
+
+# Edep Sim and Other Files
+
+These datasets are edep sim files that can be used as input for ConvertToTMSTree.exe. These are useful when you want to update the reconstruction or detector simulation. These files are *not* tmsreco files and so cannot be used in `dune-tms/scripts/Reco scripts`. They are all 100 files of 1e15 pot each.
+
+`/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.3/edep`
+`/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.2/edep`
+`/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.1/edep`
+
+The base directories also have genie files if they're needed for a study.
