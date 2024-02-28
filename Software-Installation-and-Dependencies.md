@@ -5,19 +5,21 @@ This is written for Ubuntu 22.04, but should mostly work on other distributions.
 **Note:** Git will fail to clone over `git` or `ssh` protocols if you do not have an ssh public key. If you don't have an ssh key you can run `ssh-keygen` with defaults to generate one.
 
 ## Dependencies (Regular)
+
 <code>apt-get install libgl2ps-dev gfortran libpcre3-dev xlibmesa-glu-dev libglew-dev libftgl-dev libmysqlclient-dev libfftw3-dev libcfitsio-dev graphviz-dev libavahi-compat-libdnssd-dev libldap2-dev python3-dev python3-numpy libxml2-dev libkrb5-dev libgsl0-dev qtwebengine5-dev nlohmann-json3-dev</code>
 
 ## Dependencies (Specific)
 ### Geant4
 Precompiled binary release available here:
-<code>
-cd where/you/want/geant/installed
+
+<code>cd where/you/want/geant/installed
 wget -q https://cern.ch/geant4-data/releases/lib4.10.7.p04/Linux-g++8.3.0-CC7.tar.gz
 tar xzf Linux-g++8.3.0-CC7.tar.gz
 export GEANT_DIR=$PWD/Geant4-10.7.4-Linux; export PATH=$PATH:$PWD/Geant4-10.7.4-Linux/bin/; export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/Geant4-10.7.4-Linux/lib64/</code>
 
 ### ROOT
 Precompiled binary release available here:
+
 <code>cd where/you/want/ROOT/installed
 wget -q https://root.cern/download/root_v6.30.02.Linux-ubuntu22.04-x86_64-gcc11.4.tar.gz
 tar xzf root_v6.30.02.Linux-ubuntu22.04-x86_64-gcc11.4.tar.gz
@@ -26,6 +28,7 @@ export ROOT_DIR=$PWD/root/</code>
 
 ### Edep-Sim
 Build from source:
+
 <code>cd where/you/want/edep-sim/installed
 git clone git@github.com:ClarkMcGrew/edep-sim.git # or git clone https://github.com/ClarkMcGrew/edep-sim if you(r PC) insist(s) on HTTPS.
 cd edep-sim; export EDEPSIM_DIR=$PWD; mkdir -p Linux; mkdir -p build; # Linux is the directory we install into, build where we build.
