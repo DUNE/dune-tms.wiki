@@ -10,10 +10,11 @@ This is written for Ubuntu 22.04, but should mostly work on other distributions.
 ## Dependencies (Specific)
 ### Geant4
 Precompiled binary release available here:
-```cd where/you/want/geant/installed```
-```wget -q https://cern.ch/geant4-data/releases/lib4.10.7.p04/Linux-g++8.3.0-CC7.tar.gz```
-```tar xzf Linux-g++8.3.0-CC7.tar.gz```
-```export GEANT_DIR=$PWD/Geant4-10.7.4-Linux; export PATH=$PATH:$PWD/Geant4-10.7.4-Linux/bin/; export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/Geant4-10.7.4-Linux/lib64/```
+<code>
+cd where/you/want/geant/installed
+wget -q https://cern.ch/geant4-data/releases/lib4.10.7.p04/Linux-g++8.3.0-CC7.tar.gz
+tar xzf Linux-g++8.3.0-CC7.tar.gz
+export GEANT_DIR=$PWD/Geant4-10.7.4-Linux; export PATH=$PATH:$PWD/Geant4-10.7.4-Linux/bin/; export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/Geant4-10.7.4-Linux/lib64/ </code>
 
 ### ROOT
 Precompiled binary release available here:
