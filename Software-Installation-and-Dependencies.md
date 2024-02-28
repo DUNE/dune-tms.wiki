@@ -2,6 +2,8 @@ If you need help, @ me (Liam) on Slack. :slightly_smiling_face:
 
 This is written for Ubuntu 22.04, but should mostly work on other distributions. If you have your own ROOT/Geant/etc. and need assistance building against that feel free to ask.
 
+**Note:** Git will fail to clone over `git` or `ssh` protocols if you do not have an ssh public key. If you don't have an ssh key you can run `ssh-keygen` with defaults to generate one.
+
 ## Dependencies (Regular)
 `apt-get install libgl2ps-dev gfortran libpcre3-dev xlibmesa-glu-dev libglew-dev libftgl-dev libmysqlclient-dev libfftw3-dev libcfitsio-dev graphviz-dev libavahi-compat-libdnssd-dev libldap2-dev python3-dev python3-numpy libxml2-dev libkrb5-dev libgsl0-dev qtwebengine5-dev nlohmann-json3-dev`
 
@@ -23,9 +25,16 @@ Precompiled binary release available here:
 
 ### Edep-Sim
 Build from source:
-`cd where/you/want/edep-sim/installed`
-'git clone git@github.com:ClarkMcGrew/edep-sim.git` or `git clone https://github.com/ClarkMcGrew/edep-sim` if you(r PC) insist(s) on HTTPS.
-`cd edep-sim; export EDEPSIM=$PWD; mkdir -p Linux; mkdir -p build;` Linux is the directory we install into, build where we build.
-`mkdir -p $EDEPSIM/Linux; cd build; cmake ../ -DVDT_LIBRARY=$ROOT_DIR/lib/libvdt.so -DVDT_INCLUDE_DIR=$ROOT_DIR/include/ -DCMAKE_MODULE_PATH=$ROOT_DIR/cmake:$GEANT_DIR -DROOT_DIR=$ROOT_DIR -DGeant4_DIR=$GEANT4_DIR -DEDEPSIM_READONLY=FALSE -DCMAKE_INSTALL_PREFIX=$EDEPSIM/Linux;`
-`make && make install`
+```cd where/you/want/edep-sim/installed
+git clone git@github.com:ClarkMcGrew/edep-sim.git # or git clone https://github.com/ClarkMcGrew/edep-sim if you(r PC) insist(s) on HTTPS.
+cd edep-sim; export EDEPSIM_DIR=$PWD; mkdir -p Linux; mkdir -p build; # Linux is the directory we install into, build where we build.
+mkdir -p $EDEPSIM_DIR/Linux; cd build; cmake ../ -DVDT_LIBRARY=$ROOT_DIR/lib/libvdt.so -DVDT_INCLUDE_DIR=$ROOT_DIR/include/ -DCMAKE_MODULE_PATH=$ROOT_DIR/cmake:$GEANT_DIR -DROOT_DIR=$ROOT_DIR -DGeant4_DIR=$GEANT4_DIR -DEDEPSIM_READONLY=FALSE -DCMAKE_INSTALL_PREFIX=$EDEPSIM_DIR/Linux;
+make && make install```
+
+
+## Build dune-tms
+
+```cd where/you/want/it
+git clone git@github.com:DUNE/dune-tms.git
+EDEPSIM_LIB=$EDEPSIM_DIR/Linux/lib EDEPSIM_INC=$EDEPSIM_DIR/Linux/include CLHEP_INC=$GEANT4_DIR/include/Geant4 make```
 
