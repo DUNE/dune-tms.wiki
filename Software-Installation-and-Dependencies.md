@@ -30,8 +30,8 @@ export ROOT_DIR=$PWD/root/</code>
 Build from source:
 
 <code>cd where/you/want/edep-sim/installed
-git clone git@github.com:ClarkMcGrew/edep-sim.git # or git clone https://github.com/ClarkMcGrew/edep-sim if you(r PC) insist(s) on HTTPS.
-cd edep-sim; export EDEPSIM_DIR=$PWD; mkdir -p Linux; mkdir -p build; # Linux is the directory we install into, build where we build.
+git clone git@github.com:ClarkMcGrew/edep-sim.git</code> `or git clone https://github.com/ClarkMcGrew/edep-sim if you(r PC) insist(s) on HTTPS.`
+<code>cd edep-sim; export EDEPSIM_DIR=$PWD; mkdir -p Linux; mkdir -p build; # Linux is the directory we install into, build where we build.
 mkdir -p $EDEPSIM_DIR/Linux; cd build; cmake ../ -DVDT_LIBRARY=$ROOT_DIR/lib/libvdt.so -DVDT_INCLUDE_DIR=$ROOT_DIR/include/ -DCMAKE_MODULE_PATH=$ROOT_DIR/cmake:$GEANT_DIR -DROOT_DIR=$ROOT_DIR -DGeant4_DIR=$GEANT4_DIR -DEDEPSIM_READONLY=FALSE -DCMAKE_INSTALL_PREFIX=$EDEPSIM_DIR/Linux;
 make && make install</code>
 
