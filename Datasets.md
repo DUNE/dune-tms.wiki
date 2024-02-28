@@ -1,6 +1,6 @@
 # List of TMS datasets:
 
-Temporary note: As of Feb/Mar 2024 the /dune/data disks are being deprecated(?) and such files will in future live on `/exp/dune/data`
+**Feb 2024 Temporary note:** The /dune/data disks are being deprecated(?) and such files will in future live on `/exp/dune/data`
 I (Liam) have copied the more recent files referenced below into `/exp/dune/data/users/losulliv/kleykamp_TMS_files`, with the directory structure below `users/kleykamp` preserved.
 
 ## Geometry v3:
