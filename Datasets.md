@@ -1,5 +1,8 @@
 # List of TMS datasets:
 
+Temporary note: As of Feb/Mar 2024 the /dune/data disks are being deprecated(?) and such files will in future live on `/exp/dune/data`
+I (Liam) have copied the more recent files referenced below into `/exp/dune/data/users/losulliv/kleykamp_TMS_files`, with the directory structure below `users/kleykamp` preserved.
+
 ## Geometry v3:
 
 A sample made with geometry v3, using det sim. It uses a det sim and reco consistent with [this pull request](https://github.com/DUNE/dune-tms/pull/44). dune-tms code is tagged using `kleykamp_areal_density_fix_processing_2023-11-20`
