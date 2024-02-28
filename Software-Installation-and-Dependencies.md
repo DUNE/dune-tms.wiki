@@ -1,5 +1,7 @@
 If you need help, @ me (Liam) on Slack. :slightly_smiling_face: 
 
+To build on FNAL GPVMs, source setup.sh and run make. Otherwise...
+
 This is written for Ubuntu 22.04, but should mostly work on other distributions. If you have your own ROOT/Geant/etc. and need assistance building against that feel free to ask.
 
 **Note:** Git will fail to clone over `git` or `ssh` protocols if you do not have an ssh public key. If you don't have an ssh key you can run `ssh-keygen` with defaults to generate one.
