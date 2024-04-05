@@ -166,7 +166,13 @@ Example usage:
 We can combine root files to use more than one input file in muonke.cpp. Here's an example assuming `2023-09-15_fix_muon_ke.tmsreco.root` is your output file and you're merging all files in `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/`. The code is using the `hadd` utility to add the TTrees inside each root file. Hadding ttree files can speed things up because there's less overhead. The `setup` command sets up `pnfs2xrootd` which isn't setup by default in the regular setup script. That's needed because you don't want to read root files directly. 
 <pre>
 setup -j duneutil v09_78_03d01 -q e20:prof
-hadd -f /dune/data/users/kleykamp/2023-09-15_fix_muon_ke.tmsreco.root $(find /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/ -name "*root" -exec pnfs2xrootd {} \;)
+hadd -f /exp/dune/data/users/kleykamp/2023-09-15_fix_muon_ke.tmsreco.root $(find /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-09-15_fix_muon_ke/tmsreco/FHC/00m/00/ -name "*root" -exec pnfs2xrootd {} \;)
+</pre>
+
+Authentication for 
+<pre>
+kx509
+voms-proxy-init --noregen -rfc -voms dune:/dune/Role=Analysis
 </pre>
 
 # xrootd 
