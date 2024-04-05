@@ -1,13 +1,10 @@
 # List of TMS datasets:
 
-**Feb 2024 Temporary note:** The /dune/data disks are being deprecated(?) and such files will in future live on `/exp/dune/data`
-I (Liam) have copied the more recent files referenced below into `/exp/dune/data/users/losulliv/kleykamp_TMS_files`, with the directory structure below `users/kleykamp` preserved.
-
 ## Geometry v3:
 
 A sample made with geometry v3, using det sim. It uses a det sim and reco consistent with [this pull request](https://github.com/DUNE/dune-tms/pull/44). dune-tms code is tagged using `kleykamp_areal_density_fix_processing_2023-11-20`
 
-`/dune/data/users/kleykamp/tms_testing_files/2023-11-22/2023-11-20_areal_density_fix_processing_geom_v_1.0.3.root`
+`/pnfs/dune/persistent/users/kleykamp/copy_of_data/tms_testing_files/2023-11-22/2023-11-20_areal_density_fix_processing_geom_v_1.0.3.root`
 
 Edep sim input files for this dataset are `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.3`. The dune-tms tar file is `/pnfs/dune/persistent/users/kleykamp/dune-tms_tarfiles/2023-11-20_areal_density_fix_processing.tar.gz`. Unhadded TMSreco files are available here `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-11-20_areal_density_fix_processing_geom_v_1.0.3`.
 
@@ -19,14 +16,14 @@ See also #nd_geometry on slack and https://dune.github.io/dunendggd/
 
 Uses `nd_hall_with_lar_tms_sand_TDR_Production_geometry_v_1.0.2.gdml`
 
-* `/dune/data/users/kleykamp/tms_testing_files/2023-10-26/geom_v_1.0.2_no_det_sim.root`
+* `/pnfs/dune/persistent/users/kleykamp/copy_of_data/tms_testing_files/2023-10-26/geom_v_1.0.2_no_det_sim.root`
 
 ## Geometry v1:
 
 Uses `nd_hall_with_lar_tms_sand_TDR_Production_geometry_v_1.0.1.gdml`
 
-* `/dune/data/users/kleykamp/tms_testing_files/2023-10-26/geom_v_1.0.1_no_det_sim.root`
-* `/dune/data/users/kleykamp/tms_testing_files/2023-10-26/geom_v_1.0.1_with_det_sim.root`
+* `/pnfs/dune/persistent/users/kleykamp/copy_of_data/tms_testing_files/2023-10-26/geom_v_1.0.1_no_det_sim.root`
+* `/pnfs/dune/persistent/users/kleykamp/copy_of_data/tms_testing_files/2023-10-26/geom_v_1.0.1_with_det_sim.root`
 
 ## No TMS plane rotation:
 
@@ -34,7 +31,7 @@ Uses `nd_hall_with_lar_tms_sand_TDR_Production_geometry_v_1.0.1.gdml`
 
 1000 events:
 
-* `/dune/data/users/kleykamp/tms_testing_files/2023-10-16_fixing_reco_everything_off_fixed_time_slicer_off.tmsreco.root`
+* `/pnfs/dune/persistent/users/kleykamp/copy_of_data/tms_testing_files/2023-10-16_fixing_reco_everything_off_fixed_time_slicer_off.tmsreco.root`
 
 Uses this old file as input
 `/pnfs/dune/persistent/users/kleykamp/nd_production_output/2022-12-15_simple_spill/edep/FHC/00m/00/neutrino.0_1671124115.edep.root`
