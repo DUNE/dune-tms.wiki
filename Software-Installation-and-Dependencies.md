@@ -42,7 +42,18 @@ make && make install</code>
 
 <code>cd where/you/want/it
 git clone git@github.com:DUNE/dune-tms.git
-EDEPSIM_LIB=$EDEPSIM_DIR/Linux/lib EDEPSIM_INC=$EDEPSIM_DIR/Linux/include CLHEP_INC=$GEANT4_DIR/include/Geant4 make</code>
+cd dune-tms</code>
+
+### With CMake
+If your environment is setup to run root/geant/edep-sim it should be enough to do:
+
+<code>mkdir build; cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=../Linux
+make && make install
+</code>
+
+### With Make (Classic)
+<code>EDEPSIM_LIB=$EDEPSIM_DIR/Linux/lib EDEPSIM_INC=$EDEPSIM_DIR/Linux/include CLHEP_INC=$GEANT4_DIR/include/Geant4 make</code>
 
 
 
