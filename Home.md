@@ -5,4 +5,4 @@ Link to [tutorial](Tutorial).
 Link to [datasets](Datasets).
 
 
-[Software Installation and Dependencies](Software-Installation-and-Dependencies). (WIP)
+[Software Installation and Dependencies](Software-Installation-and-Dependencies).
