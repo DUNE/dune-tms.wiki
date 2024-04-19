@@ -1,7 +1,7 @@
 # List of TMS datasets:
 
 ## RHC nersc samples:
-Uses full spill building with rock muons, but no TMS-starting interactions. TMS files don't actually overlay, so each interaction is reconstructed separately. Geom v3.
+Uses full spill building with rock muons, but no TMS-starting interactions. TMS files don't actually overlay, so each interaction is reconstructed separately. But also the files are missing some truth info because the time slicer is on, and in this version the truth info isn't saved correctly with time slicer on. We will reprocess the edep sim files with improved truth info shortly. Geom v3.
 TMS files:
 * `/pnfs/dune/persistent/users/abooth/Production/MiniProdN1p2-v1r1/run-tms-reco/output/MiniProdN1p2_NDLAr_1E19_RHC.tmsreco/TMSRECO`
 
