@@ -1,14 +1,21 @@
 # Units
 
-CLHEP units used generally. Particle energies/momenta in MeV, distance in mm, time in s and/or ns
+CLHEP units used generally. 
+* Particle energies/momenta in MeV
+* Distance in mm
+* Time in s and/or ns
 
 # Output
 
 Currently when running ConvertToTMSTree.exe on some edep-sim input files two output files are produced:
 
-## Reconstruction (named e.g. someFileName_TMS_RecoCandidates_Hough_Cluster1.root)
+## Reconstruction 
 
-The reconstruction output contains three trees; Truth_Info, Line_Candidates, and Reco_Tree
+Files named e.g. someFileName_TMS_RecoCandidates_Hough_Cluster1.root
+The reconstruction output contains three trees:
+* Truth_Info
+* Line_Candidates
+* Reco_Tree
 
 ### Truth_Info
 
@@ -23,6 +30,7 @@ Contains the Hough lines for each orientation, but does not combine them. May be
 
 Contains information of the 3D tracks reconstructed within TMS, along with reconstructed quantities (charge, momentum, etc.) and the hits from which each track is formed.
 
-## Readout (named e.g. someFileName_TMS_Readout.root)
+## Readout 
 
+Files named e.g. someFileName_TMS_Readout.root
 TODO
