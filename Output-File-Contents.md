@@ -29,7 +29,7 @@ Contains the Hough lines for each orientation, but does not combine them. May be
 
 ### Reco_Tree
 
-Contains information of the 3D tracks reconstructed within TMS, along with reconstructed quantities (charge, momentum, etc.) and the hits from which each track is formed.
+Contains information of the 3D tracks reconstructed within TMS, along with reconstructed quantities (charge, momentum, etc.) and the hits from which each track is formed. Currently the direction is evaluated by drawing a line from the track start to the end, this will be improved.
 
 ## Readout 
 
