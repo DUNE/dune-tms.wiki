@@ -12,6 +12,7 @@ Currently when running ConvertToTMSTree.exe on some edep-sim input files two out
 ## Reconstruction 
 
 Files named e.g. someFileName_TMS_RecoCandidates_Hough_Cluster1.root
+
 The reconstruction output contains three trees:
 * Truth_Info
 * Line_Candidates
@@ -33,4 +34,5 @@ Contains information of the 3D tracks reconstructed within TMS, along with recon
 ## Readout 
 
 Files named e.g. someFileName_TMS_Readout.root
+
 TODO
