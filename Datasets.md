@@ -1,5 +1,13 @@
 # List of TMS datasets:
 
+## RHC nersc samples:
+Uses full spill building with rock muons, but no TMS-starting interactions. TMS files don't actually overlay, so each interaction is reconstructed separately. Geom v3.
+TMS files:
+* `/pnfs/dune/persistent/users/abooth/Production/MiniProdN1p2-v1r1/run-tms-reco/output/MiniProdN1p2_NDLAr_1E19_RHC.tmsreco/TMSRECO`
+
+Edep sim files: 
+* `/pnfs/dune/persistent/users/abooth/Production/MiniProdN1p2-v1r1/run-spill-build/output/MiniProdN1p2_NDLAr_1E19_RHC.spill/EDEPSIM_SPILLS`
+
 ## Geometry v3:
 
 A sample made with geometry v3, using det sim. It uses a det sim and reco consistent with [this pull request](https://github.com/DUNE/dune-tms/pull/44). dune-tms code is tagged using `kleykamp_areal_density_fix_processing_2023-11-20`
