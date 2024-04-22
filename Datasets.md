@@ -1,5 +1,26 @@
 # List of TMS datasets:
 
+## B-field variation samples:
+
+```
+Geometry v3 with b-field modified to 0T, 0.9T, 1T (default), 1.1T, and 2T. 
+base dir: /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
+2024-04-19_bfield_0p0T.tmsreco.root - 1.21e18 PoT
+2024-04-19_bfield_0p9T.tmsreco.root - 1.24e18 PoT
+2024-04-19_bfield_1p0T.tmsreco.root - 1.28e18 PoT
+2024-04-19_bfield_1p1T.tmsreco.root - 1.27e18 PoT
+2024-04-19_bfield_2p0T.tmsreco.root - 1.31e18 PoT
+
+dune-tms tag: kleykamp_2024-04-18_add_truth_info_test
+genie version:  v3_02_02_p01
+edep sim version: v3_2_0
+
+Location of unmerged and edep files (replace BBB with b-field): 
+/pnfs/dune/persistent/users/kleykamp/nd_production/2024-04-19_bfield_BBBT
+Location of geometry files:
+/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/special/TDR_Production_geometry_v_1.0.3/b_field_variations/
+```
+
 ## RHC nersc samples:
 Uses full spill building with rock muons, but no TMS-starting interactions. TMS files don't actually overlay, so each interaction is reconstructed separately. But also the files are missing some truth info because the time slicer is on, and in this version the truth info isn't saved correctly with time slicer on. We will reprocess the edep sim files with improved truth info shortly. Geom v3.
 TMS files:
