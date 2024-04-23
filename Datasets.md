@@ -1,9 +1,29 @@
 # List of TMS datasets:
 
+## Samples with improved truth info:
+
+Sample with more truth info, like [this pull request](https://github.com/DUNE/dune-tms/pull/86). Exact tag is [kleykamp_2024-04-18_add_truth_info_test](https://github.com/DUNE/dune-tms/tree/kleykamp_2024-04-18_add_truth_info_test). See [TMS_TreeWriter.cpp](https://github.com/DUNE/dune-tms/pull/86/files#diff-e08a1b0d412084023d7b6f21acc0fd1b471a7744e4da61bff6a2bbad2a6ab663R260) for list of new branches. Of interest to track matching studies are PositionLArEnd, MomentumLArEnd, PositionTMSStart, and MomentumTMSStart. For track reco, RecoTrackN, RecoTrackTrueVisibleEnergy, RecoTrackPrimaryParticleIndex, RecoTrackPrimaryParticleTrueVisibleEnergy, and RecoTrackSecondaryParticleTrueVisibleEnergy, as well as RecoTrackPrimaryParticleTruePositionTrackStart and RecoTrackPrimaryParticleTrueMomentumTrackStart. RecoTrackPrimaryParticleIndex is index that hold genie info including PDG, BirthMomentum, BirthPosition, DeathPosition, and TrueVisibleEnergy. See also the [talk about adding truth variables](https://indico.fnal.gov/event/64284/contributions/289036/attachments/176723/240279/Kleykamp_2024-04-12.pdf). 
+
+```
+Geometry v3 with more truth info.
+base dir: /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
+2024-04-18_add_truth_info_test.tmsreco.root - fhc, 7.8e16
+2024-04-18_rhc_test_larger.tmsreco.root - rhc, 4.2e17
+2024-04-18_rhc_test.tmsreco.root - rhc, 1.9e16
+** pot counting approximate, some edep sim files are partial due to crashes. Fixed in future versions **
+
+dune-tms tag: kleykamp_2024-04-18_add_truth_info_test
+genie version:  v3_02_02_p01
+edep sim version: v3_2_0
+
+Location of unmerged and edep files (replace <name> with name above): 
+/pnfs/dune/persistent/users/kleykamp/nd_production/<name>
+```
+
 ## B-field variation samples:
 
 ```
-Geometry v3 with b-field modified to 0T, 0.9T, 1T (default), 1.1T, and 2T. 
+FHC with geometry v3 with b-field modified to 0T, 0.9T, 1T (default), 1.1T, and 2T. 
 base dir: /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
 2024-04-19_bfield_0p0T.tmsreco.root - 1.21e18 PoT
 2024-04-19_bfield_0p9T.tmsreco.root - 1.24e18 PoT
