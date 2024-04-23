@@ -43,7 +43,7 @@ Other than RecoTrackN, all branches are vectors of size RecoTrackN. Position and
 * RecoTrackPrimaryParticleIndex - The index of the primary particle pointing to the PDG branch. So PDG[RecoTrackPrimaryParticleIndex] points to the PDG of the primary particle
 * RecoTrackPrimaryParticleTrueVisibleEnergy - The true visible energy of the primary particle
 * RecoTrackSecondaryParticleIndex, RecoTrackSecondaryParticleTrueVisibleEnergy - Same as primary but for the secondary particle. 
-* RecoTrackPrimaryParticleTrueMomentumTrackStart, RecoTrackPrimaryParticleTrueMomentumTrackEnd - The true momentum at the start/end of the reco track of the primary particle. Where start/end are measured by the point that minimizes the distance between the reco start/end and the true start/end.
+* RecoTrackPrimaryParticleTrueMomentumTrackStart, RecoTrackPrimaryParticleTrueMomentumTrackEnd - The true momentum at the start/end of the reco track of the primary particle. Where start/end are measured by the point that minimizes the distance in z between the reco start/end and the true start/end.
 * RecoTrackPrimaryParticleTruePositionTrackStart, RecoTrackPrimaryParticleTruePositionTrackEnd - The true position 4-vector at the start/end of the reco track of the primary particle. Where start/end are measured by the point with the closest Z position
 
 ## Branches about true visible energy in interactions
