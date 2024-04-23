@@ -2,7 +2,7 @@
 
 Most of the code is in [src](https://github.com/DUNE/dune-tms/tree/main/src) but the actual executable is in [app/ConvertToTMSTree.cpp](https://github.com/DUNE/dune-tms/blob/main/app/ConvertToTMSTree.cpp). It runs both the detector simulation and the reconstruction, though in the future this will be split into two distinct steps. There are also config files that can change how the code operates in [config](https://github.com/DUNE/dune-tms/tree/main/config), but most of the time default values can be used. [TMS_Readout_Default_Config.toml](https://github.com/DUNE/dune-tms/blob/main/config/TMS_Readout_Default_Config.toml) changes the detector simulation while [TMS_Default_Config.toml](https://github.com/DUNE/dune-tms/blob/main/config/TMS_Default_Config.toml) changes the reconstruction.
 
-Most users will likely want to add the branches to the `tmsreco.root` output files. This is all done in [TMS_TreeWriter.cpp](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp) and [TMS_TreeWriter.h](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.h).
+Most users will likely want to add the branches to the `tmsreco.root` output files. This is all done in [TMS_TreeWriter.cpp](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp) and [TMS_TreeWriter.h](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.h). Please try to keep branches backwards compatible as best as possible so old code doesn't break
 
 # Steps in processing an event
 
