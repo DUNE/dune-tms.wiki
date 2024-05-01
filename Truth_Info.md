@@ -40,7 +40,7 @@ A reconstructed track can be made up of energy that comes from several particles
 Other than RecoTrackN, all branches are vectors of size RecoTrackN. Position and momentum branches are each 4-vectors, though I don't think the energy element of the 4-momentum is stored correctly.
 * RecoTrackN - The number of reconstructed tracks
 * RecoTrackTrueVisibleEnergy - The total true visible energy present in this reco track
-* RecoTrackPrimaryParticleIndex - The index of the primary particle pointing to the PDG branch. So PDG[RecoTrackPrimaryParticleIndex] points to the PDG of the primary particle
+* RecoTrackPrimaryParticleIndex - The index of the primary particle pointing to the PDG branch. So PDG[RecoTrackPrimaryParticleIndex] points to the PDG of the primary particle. If -999999 or so, then it's from a particle created in the geant4 simulation instead of a true genie generator particle. Currently we don't save information about the geant4 particles, though we plan to in the future.
 * RecoTrackPrimaryParticleTrueVisibleEnergy - The true visible energy of the primary particle
 * RecoTrackSecondaryParticleIndex, RecoTrackSecondaryParticleTrueVisibleEnergy - Same as primary but for the secondary particle. 
 * RecoTrackPrimaryParticleTrueMomentumTrackStart, RecoTrackPrimaryParticleTrueMomentumTrackEnd - The true momentum at the start/end of the reco track of the primary particle. Where start/end are measured by the point that minimizes the distance in z between the reco start/end and the true start/end.
@@ -52,5 +52,5 @@ These branches are used to tune the time slicer. When slicing events, we care ab
 * TotalVisibleEnergyFromVertex - The total true visible energy from the primary vertex in all slices
 * VisibleEnergyFromVVerticesInSlice, VisibleEnergyFromUVerticesInSlice - The visible energy from all vertice in slice when added together
 * VertexVisibleEnergyFractionInSlice - The fraction of visible energy of the primary vertex inside the slice. A lower number means much of the vertex's energy is not contained in this slice
-PrimaryVertexVisibleEnergyFraction - The fraction of visible enregy of the primary vertex compared to others. A lower number means other vertices are contributing to the event, meaning there's more pileup
+* PrimaryVertexVisibleEnergyFraction - The fraction of visible enregy of the primary vertex compared to others. A lower number means other vertices are contributing to the event, meaning there's more pileup
 
