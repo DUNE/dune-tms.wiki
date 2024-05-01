@@ -1,8 +1,14 @@
 Welcome to the dune-tms wiki!
 
-Link to [tutorial](Tutorial). information about [Truth_Info](Truth_Info) tree inside the tmsreco output files. See also a [primer on dune-tms code](dune‐tms-Primer).
+Link to [tutorial](Tutorial). 
+
+Information about [Truth_Info](Truth_Info) tree inside the tmsreco output files. 
+
+See also a [primer on dune-tms code](dune‐tms-Primer).
 
 Link to [datasets](Datasets).
+
+Where is the TMS? Where is LAr? See the [TMS_Constants.h](https://github.com/DUNE/dune-tms/blob/main/src/TMS_Constants.h#L58-L59) file for the best measurements so far (though they can become out of date). See also #nd_geometry on slack
 
 
 [Software Installation and Dependencies](Software-Installation-and-Dependencies).
