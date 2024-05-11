@@ -26,9 +26,14 @@ Location of unmerged and edep files (replace <name> with name above):
 FHC with geometry v3 with b-field modified to 0T, 0.9T, 1T (default), 1.1T, and 2T. 
 base dir: /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
 2024-04-19_bfield_0p0T.tmsreco.root - 1.21e18 PoT
+2024-04-19_bfield_0p5T.tmsreco.root - 0.76e18 PoT
+2024-04-19_bfield_0p5T_attempt2.tmsreco.root - 1.99e18 PoT
+2024-04-19_bfield_0p7T.tmsreco.root - 1.99e18 PoT
 2024-04-19_bfield_0p9T.tmsreco.root - 1.24e18 PoT
 2024-04-19_bfield_1p0T.tmsreco.root - 1.28e18 PoT
 2024-04-19_bfield_1p1T.tmsreco.root - 1.27e18 PoT
+2024-04-19_bfield_1p3T.tmsreco.root - 1.97e18 PoT
+2024-04-19_bfield_1p5T.tmsreco.root - 1.97e18 PoT
 2024-04-19_bfield_2p0T.tmsreco.root - 1.31e18 PoT
 
 dune-tms tag: kleykamp_2024-04-18_add_truth_info_test
