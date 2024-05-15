@@ -1,5 +1,13 @@
 # List of TMS datasets:
 
+## LAr-only RHC sample
+This sample is RHC using geometry v3. It uses `volLArBath` so all events are generated exclusively on the LAr inside the LAr detector.
+```
+merged file: /exp/dune/data/users/kleykamp/tmsreco_combined_files/2024-05-13_lar_only_rhc.tmsreco.root - 9.78e18 PoT
+unmerged and edep/genie files: /pnfs/dune/persistent/users/kleykamp/nd_production/2024-05-13_lar_only_rhc
+```
+
+
 ## Samples with improved truth info:
 
 Sample with more truth info, like [this pull request](https://github.com/DUNE/dune-tms/pull/86). Exact tag is [kleykamp_2024-04-18_add_truth_info_test](https://github.com/DUNE/dune-tms/tree/kleykamp_2024-04-18_add_truth_info_test). See [TMS_TreeWriter.cpp](https://github.com/DUNE/dune-tms/pull/86/files#diff-e08a1b0d412084023d7b6f21acc0fd1b471a7744e4da61bff6a2bbad2a6ab663R260) for list of new branches. Of interest to track matching studies are PositionLArEnd, MomentumLArEnd, PositionTMSStart, and MomentumTMSStart. For track reco, RecoTrackN, RecoTrackTrueVisibleEnergy, RecoTrackPrimaryParticleIndex, RecoTrackPrimaryParticleTrueVisibleEnergy, and RecoTrackSecondaryParticleTrueVisibleEnergy, as well as RecoTrackPrimaryParticleTruePositionTrackStart and RecoTrackPrimaryParticleTrueMomentumTrackStart. RecoTrackPrimaryParticleIndex is index that hold genie info including PDG, BirthMomentum, BirthPosition, DeathPosition, and TrueVisibleEnergy. See also the [talk about adding truth variables](https://indico.fnal.gov/event/64284/contributions/289036/attachments/176723/240279/Kleykamp_2024-04-12.pdf). 
