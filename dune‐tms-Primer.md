@@ -12,6 +12,8 @@ After this, [app/ConvertToTMSTree.cpp](https://github.com/DUNE/dune-tms/blob/mai
 
 # Steps within the track finder
 
+**See [slide 30 onwards](https://indico.fnal.gov/event/60082/contributions/291957/attachments/178121/242942/TMS_Nehm_002_CM.pdf) for a flow chart and nice slides on each step.**
+
 Per event the track finder first checks for duplicates (hits) and checks if the energy of the event is high enough to qualify for a reconstruction. Then the hits are sorted by their orientation origin. Meaning all hits from U (-3°) layers are separated from hits from V (+3°) layers.
 
 Afterwards (as it is implemented right now) the actual track finding starts with a Hough transformation. This calculates Hough lines which represent the most likely path of the particle.
