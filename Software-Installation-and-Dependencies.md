@@ -2,7 +2,7 @@ If you need help, @ me (Liam) on Slack. :slightly_smiling_face:
 
 
 ## Running on DUNE GPVMs (dunegpvm??.fnal.gov)
-Building and running the software on the GPVMs is easy, navigate to your **app** area `cd /exp/dune/app/users/\`whoami\``, clone the code:
+Building and running the software on the GPVMs is easy, navigate to your **app** area `cd /exp/dune/app/users/${USER}`, clone the code:
 ```git clone git@github.com:DUNE/dune-tms.git```
 or
 ```git clone https://github.com/DUNE/dune-tms```
