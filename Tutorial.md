@@ -3,11 +3,10 @@
 # Installation
 This installation has you copying from git. Make sure you are have `kinit`. Also may need to log in with `ssh -KY` to get `git clone` to work.
 <pre>
-source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
 cd your_working_dir, want a subdirectory of /dune/app/users/${USER}/some_project_name
 git clone git@github.com:DUNE/dune-tms.git
 cd dune-tms
-. setup.sh 
+. setup_FNAL.sh 
 </pre>
 
 To make the dune-tms code for running ConvertToTMSTree.exe
@@ -24,9 +23,8 @@ https://github.com/DUNE/dune-tms
 # Setup
 This needs to be done every time you start a new terminal.
 <pre>
-source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
-cd your_working_directory
-. setup.sh
+cd your_working_directory/dune-tms
+. setup_FNAL.sh
 </pre>
 
 # Running the detector simulation and reconstruction
