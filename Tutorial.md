@@ -1,30 +1,43 @@
 
 
 # Installation
-This installation has you copying from git. Make sure you are have `kinit`. Also may need to log in with `ssh -KY` to get `git clone` to work.
-<pre>
-cd your_working_dir, want a subdirectory of /dune/app/users/${USER}/some_project_name
-git clone git@github.com:DUNE/dune-tms.git
-cd dune-tms
-. setup_FNAL.sh 
-</pre>
 
-To make the dune-tms code for running ConvertToTMSTree.exe
-ConvertToTMSTree.exe runs the detector simulation and event reconstruction
-This step is not needed for plotting.
+This tutorial assumes that you have a FermiLab computing account (see DUNE's atwork for more info), and have set up kerberos authentication.
+
+## Connecting to the GPVMs
+
+Run `kinit yourusername@FNAL.GOV'
+
+There are 16 GPVMs, named `dunegpvm01.fnal.gov` through `dunegpvm16.fnal.gov`, with no load balancing. Connect with
+`ssh dunegpvmXY.fnal.gov`.
+Users generally have a favourite one they connect to, but to avoid walking on anybody's toes please check the activity on the GPVM you log into.
+GPVMs should not be used for sustained heavy workloads, contact the dune computing team to learn how to submit jobs to the grid.
+
+## Getting the code
+The code lives on github at DUNE/dune-tms. 
+<pre>
+cd /dune/app/users/${USER}
+mkdir some_project_name # optional, but may help keep things tidy :slightly_smiling_face: 
+cd some_project_name
+git clone git@github.com:DUNE/dune-tms.git # if this fails, run ssh-keygen to make an ssh key
+cd dune-tms
+source setup_FNAL.sh
+</pre>
+The current directory now contains the source code for the detector simulation and reconstruction (located in `src/`), and various analysis scripts in `scripts/` for high and low level performance analysis, a 2D event display, a 3D geometry viewer, and much more!
+
+## Building 
+All dependencies should be provided (using spack) when you source `setup_FNAL.sh`, and the only step remaining is to run
 <pre>
 make
-make install
 </pre>
-More info see: 
-https://github.com/DUNE/dune-tms
-
+which builds the code and installs it into the current directory.
+For running the code, see the later section.
 
 # Setup
 This needs to be done every time you start a new terminal.
 <pre>
 cd your_working_directory/dune-tms
-. setup_FNAL.sh
+source setup_FNAL.sh
 </pre>
 
 # Running the detector simulation and reconstruction
