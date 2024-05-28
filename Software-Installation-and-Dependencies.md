@@ -1,6 +1,18 @@
 If you need help, @ me (Liam) on Slack. :slightly_smiling_face: 
 
-To build on FNAL GPVMs, source setup.sh and run make. Otherwise...
+
+## Running on DUNE GPVMs (dunegpvm??.fnal.gov)
+Building and running the software on the GPVMs is easy, navigate to your **app** area `cd /exp/dune/app/users/\`whoami\``, clone the code:
+```git clone git@github.com:DUNE/dune-tms.git```
+or
+```git clone https://github.com/DUNE/dune-tms```
+and then `source setup_FNAL.sh` and `make`.
+
+You can now run the executables, e.g.
+```ConvertToTMSTree.exe [EDepSim output file] [Output filename]```
+with an edep-sim (.root) file from [the Datasets page.](https://github.com/DUNE/dune-tms/wiki/Datasets)
+
+
 
 This is written for Ubuntu 22.04, but should mostly work on other distributions. If you have your own ROOT/Geant/etc. and need assistance building against that feel free to ask.
 
