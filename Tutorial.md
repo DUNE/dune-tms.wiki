@@ -6,7 +6,7 @@ This tutorial assumes that you have a FermiLab computing account (see DUNE's atw
 
 ## Connecting to the GPVMs
 
-Run `kinit yourusername@FNAL.GOV'
+Run `kinit yourusername@FNAL.GOV`
 
 There are 16 GPVMs, named `dunegpvm01.fnal.gov` through `dunegpvm16.fnal.gov`, with no load balancing. Connect with
 `ssh dunegpvmXY.fnal.gov`.
