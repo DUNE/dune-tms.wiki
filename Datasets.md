@@ -1,5 +1,13 @@
 # List of TMS datasets:
 
+## Magnus's muon samples
+```
+/exp/dune/data/users/mhandley/energy_angle_variations. 
+Any of the ones with hybrid in the name include orthogonal planes. 
+The geometries used to create them are in 
+/exp/dune/data/users/mhandley/full_hall_nosand_geometries
+```
+
 ## LAr-only RHC sample
 This sample is RHC using geometry v3. It uses `volLArBath` so all events are generated exclusively on the LAr inside the LAr detector.
 ```
