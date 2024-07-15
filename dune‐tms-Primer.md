@@ -25,6 +25,6 @@ As the A* algorithm only checks within the first and last hit of the Hough line 
 These steps (Hough transformation, A* algorithm, extrapolation etc.) are repeated for the different orientations (U (-3°) and V (+3°) layers) separately. This allows for the track matching afterwards that reconstructs also the y coordinate (along the scintillator bars) of the track within the uncertainties of the geometry.
 
 The track matching checks if the start and end of the simple tracks (simple – one orientation) match in the z coordinate (along beam direction), the x coordinate (neighboring scintillator bars) and time. If this is the case all hits from both simple tracks are copied over to the TMS_Track class and the Start, End, track length and track energy are calculated and assigned as well.
-![](https://github.com/user-attachments/assets/619e25f6-7db7-4f0b-86bc-1bd3c7c47355 | width = 200)
+[TrackMatching3D_logic.pdf](https://github.com/user-attachments/files/16234380/TrackMatching3D_logic.pdf)
 
 On all hits that haven't made it into the simple tracks a clustering algorithm looks for clusters as well.
