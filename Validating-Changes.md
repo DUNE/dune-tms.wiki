@@ -13,8 +13,6 @@ All cases should complete within a reasonable time. The output can then be inspe
 ```
 
 # Debugging
-There are many ways to debug code. If all else fails, the easiest remaining technique is `gdb`.
-`gdb ConvertToTMSTree.exe`
-Then when it's started,
-`r <file>`
-Read some gdb guides online for help. You can set breakpoints, read memory, etc. If the code is an in infinite loop, ctrl-c once you think you're inside it. Then do `bt` and you'll see where the code stopped exactly. You can continue with `c`, and repeat as needed
+There are many ways to debug code. If all else fails, the easiest remaining technique is `gdb`. Do `gdb ConvertToTMSTree.exe`, then `r <file>` when it's started.
+
+Read some gdb guides online for help. You can set breakpoints, read memory, etc. If the code is an in infinite loop, `ctrl-c` once you think you're inside it. Then do `bt` and you'll see the backtrace where the code stopped exactly. You can continue with `c`, and repeat as needed
