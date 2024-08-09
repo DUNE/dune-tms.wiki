@@ -9,7 +9,7 @@ Most dune-tms-related users scripts should go into a subdirectory in the [script
 The geometry lives in a [separate repository](https://github.com/DUNE/dunendggd/wiki). See the [#nd_geometry slack page](https://dunescience.slack.com/archives/C0500L3MXCP). The same thing is true for [fermigrid](https://github.com/DUNE/ND_Production/wiki) and nersc production. Usually you don't run production directly. Instead you make requests ND_reco/sim convenors ([slack channel](https://dunescience.slack.com/archives/CKXSC8EG3)) who make requests to nd production ([slack channel](https://dunescience.slack.com/archives/C024XLYKCDP)).
 
 ### How do I visualize geomtry?
-See the [online visualizer](https://dune.github.io/dunendggd/)
+See the [online visualizer](https://dune.github.io/dunendggd/). See also [geometry wiki](https://github.com/DUNE/dunendggd/wiki) and [geometry slack](https://dunescience.slack.com/archives/C0500L3MXCP)
 
 ### What's the procedure?
 Anyone is allowed to make their own branch assuming they have dune git access rights. To commit code to main, first clean it up, and validate. Then, make a pull request from your branch. Be sure to explain what it does. Tag Liam as a reviewer
