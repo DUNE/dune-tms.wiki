@@ -4,7 +4,7 @@ Link to [tutorial](Tutorial).
 
 Information about [Truth_Info](Truth_Info) tree inside the tmsreco output files. 
 
-See also a [primer on dune-tms code](dune‐tms-Primer).
+See also a [primer on dune-tms code](dune‐tms-Primer). Before making a PR, make sure to run some tests. See [page on validation](Validating-Changes).
 
 Link to [datasets](Datasets).
 
