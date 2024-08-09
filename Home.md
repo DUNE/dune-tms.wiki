@@ -1,6 +1,6 @@
 Welcome to the dune-tms wiki!
 
-Link to [tutorial](Tutorial). 
+Link to [tutorial](Tutorial). See also: [FAQ and common gotchas](FAQ)
 
 Information about [Truth_Info](Truth_Info) tree inside the tmsreco output files. 
 
