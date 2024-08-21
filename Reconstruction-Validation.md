@@ -49,3 +49,13 @@ We mostly separate junk using the same requirements as LAr matching, including t
 We need a good idea of starting and ending location of the muon. We also want the starting direction to be accurate. We also want to measure its areal density as accurately as possible. We'd like to measure the y position well enough to reject exiting muons. We also need to get the x positions of the hits correct for purposes of charge reco. And finally, we'd like to reject tms-starting events using non-track energy so we'd like to include all hits from the true muon on the reconstructed track. This is just Jeffrey's opinion, and I welcome corrections.
 
 I've started work on some validation plots. See [Tracking_Validation.cpp](https://github.com/DUNE/dune-tms/blob/kleykamp_pileup/scripts/Validation/Tracking_Validation.cpp). But it written before writing this explainer: I think I'll update it to have a similar flow with high level plots relating to charge ID, muon momentum, good vs junk, and LAr matching.
+
+Assuming you've run on some test files from [Validating-Changes], you can run like this. Output plots will be in `/exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation`
+```
+./Tracking_Validation ../../MiniProdN1p2_NDLAr_1E19_RHC.spill.00049.EDEPSIM_SPILLS_TMS_RecoCandidates_Hough_Cluster1_50k.root && python simply_draw_everything.py /exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation/MiniProdN1p2_NDLAr_1E19_RHC.spill.00049.EDEPSIM_SPILLS_TMS_RecoCandidates_Hough_Cluster1_50k.root 
+
+./Tracking_Validation ../../antineutrino.0_1715654453.edep_TMS_RecoCandidates_Hough_Cluster1.root && python simply_draw_everything.py /exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation/antineutrino.0_1715654453.edep_TMS_RecoCandidates_Hough_Cluster1.root
+
+./Tracking_Validation ../../antineutrino.0_1713482441.edep_TMS_RecoCandidates_Hough_Cluster1.root && python simply_draw_everything.py /exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation/antineutrino.0_1713482441.edep_TMS_RecoCandidates_Hough_Cluster1.root
+```
+See my plots in `/exp/dune/data/users/kleykamp/dune-tms/Validation/Tracking_Validation`
