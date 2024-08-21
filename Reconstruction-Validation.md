@@ -50,7 +50,7 @@ We need a good idea of starting and ending location of the muon. We also want th
 
 I've started work on some validation plots. See [Tracking_Validation.cpp](https://github.com/DUNE/dune-tms/blob/kleykamp_pileup/scripts/Validation/Tracking_Validation.cpp). But it written before writing this explainer: I think I'll update it to have a similar flow with high level plots relating to charge ID, muon momentum, good vs junk, and LAr matching.
 
-Assuming you've run on some test files from [Validating-Changes], you can run like this. Output plots will be in `/exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation`
+Assuming you've run on some test files from [Validaing Changes](Validating-Changes), you can run like this. Output plots will be in `/exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation`
 ```
 ./Tracking_Validation ../../MiniProdN1p2_NDLAr_1E19_RHC.spill.00049.EDEPSIM_SPILLS_TMS_RecoCandidates_Hough_Cluster1_50k.root && python simply_draw_everything.py /exp/dune/data/users/${USER}/dune-tms/Validation/Tracking_Validation/MiniProdN1p2_NDLAr_1E19_RHC.spill.00049.EDEPSIM_SPILLS_TMS_RecoCandidates_Hough_Cluster1_50k.root 
 
