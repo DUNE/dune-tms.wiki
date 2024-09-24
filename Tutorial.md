@@ -40,6 +40,13 @@ cd your_working_directory/dune-tms
 source setup_FNAL.sh
 </pre>
 
+# Running in SL7
+Start an SL7 container using:
+<pre>
+/cvmfs/oasis.opensciencegrid.org/mis/apptainer/current/bin/apptainer shell --shell=/bin/bash -B /cvmfs,/exp,/nashome,/pnfs/dune,/opt,/run/user,/etc/hostname,/etc/hosts,/etc/krb5.conf --ipc --pid /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-dev-sl7:latest
+</pre>
+Then instead of `setup_FNAL.sh`, use `setup.sh`. Everything else is the same. Make sure to `make clean` away any al9 traces before trying to compile with sl7
+
 # Running the detector simulation and reconstruction
 For most studies, you can use existing tmsreco.root files provided by the production. However, that may not always be the case. The command to run both detector simulation and reconstruction is `ConvertToTMSTree.exe`. It is controlled by config files in `dune-tms/config`. 
 
