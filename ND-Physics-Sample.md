@@ -6,6 +6,20 @@ The muon energy can either be reconstructed by range if it is contained within N
 
 # Official ND-LAr ND Physics Sample Cut
 
+## Cut overview
+The fiducial volume cut is defined as being 50cm from ND-LAr active region's edge, except downstream where it's 150cm. The upstream cut actually is to reject photons from background upstream interactions. Downstream 150cm is 11 radiation lengths of photons, so that's to see nu+e interactions, at least according to [this talk by Chris](https://docs.dunescience.org/cgi-bin/sso/RetrieveFile?docid=13133&filename=chris_20180220_ArCubeShort.pdf&version=1)
+
+On top of that, the hadronic containment cut is that <30 MeV total energy was deposited in the outer 30cm of the active region. This was chosen by some study (not sure which exactly) to give us mostly contained hadrons for the purposes of calculating E_had
+
+## Sources:
+50cm upstream and 150 downstream cut:
+* [Kevin's comment](https://dunescience.slack.com/archives/C018SV6RP6Z/p1712613496854729)
+  * [Chris's comment](https://dunescience.slack.com/archives/C0183BT3W1W/p1620842694069400)
+  * [Kiyoung's comment](https://dunescience.slack.com/archives/C041ZU59LLV/p1726336309318569)
+30 MeV in 30cm outermost
+* [Kiyoung's talk, slide 11](https://indico.fnal.gov/event/66003/)
+  * See also [Chris's talk, slide 29](https://docs.dunescience.org/cgi-bin/sso/RetrieveFile?docid=13133&filename=chris_20180220_ArCubeShort.pdf&version=1). It was 20 MeV back then
+
 # Official TMS ND Physics Sample Cut
 
 ## Cuts overview
