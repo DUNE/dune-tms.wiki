@@ -9,9 +9,10 @@ The muon energy can either be reconstructed by range if it is contained within N
 # Official TMS ND Physics Sample Cut
 
 ## Cuts overview
-* Muon must end before the last scinillator plane
-* At least 40cm from top and bottom of the scinillator
-* At least 1 bar width from the edge of the hexagon defined by the 100% U/V view overlap
+* Muon must end:
+  * Before the last scinillator plane
+  * At least 40cm from top and bottom of the scinillator
+  * At least 1 bar width from the edge of the hexagon defined by the 100% U/V view overlap
 * Muon should enter through front face of TMS
 
 ## Detailed explanation
