@@ -26,7 +26,7 @@ If the muon was reconstucted in the last plane, then we have no information abou
 We need to do a study to make sure the reconstruction has good enough reco efficiency to use only the last plane as a veto. In some cases, an outgoing muon may be reconstructed to end in, for example, the second last plane because its last hit was missed. If that happens enough, we'd need to change the cut to second last plane or worse.
 
 ### 40cm top/bottom cut
-The nominal y resolution is about 30cm. So we add a cut of 40cm to reject any muons which might've left the TMS. This is to be very conservative. With muon matching, kalman filter, any possibly x planes, the y resolution is expected to improve.
+The nominal y resolution is about 30cm. So we add a cut of 40cm to reject any muons which might've left the TMS. This is to be very conservative. With muon matching, kalman filter, and the possibility of x planes, the y resolution is expected to improve.
 
 Note that if this cut is reduced in the future, we will need to take into account the triagular profile of the scintillator planes. So at best we'll get a 5cm cut or so
 
