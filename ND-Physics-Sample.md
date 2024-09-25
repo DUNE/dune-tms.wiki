@@ -1,8 +1,8 @@
 # Overview of the ND Physics Sample
 
-The "ND Physics Sample" is a sample that uses a series of cuts to make it "as close as possible" to a conservative definition of the future oscillation spectrum. At its most basic, the oscillation analysis uses a best-estimate of the neutrino energy based on the lepton energy and the hadronic energy. 
+The "ND Physics Sample" is a sample that uses a series of cuts to make it "as close as possible" to a conservative definition of the future oscillation spectrum. At its most basic, the oscillation analysis uses a best-estimate of the neutrino energy based on the lepton energy and the hadronic energy. How to calculate this varies depending on a number of factors, but the simplest is to do `E_nu = E_lep + E_had`. This means we need to reconstruct the muon energy and the hadronic energy. 
 
-How to calculate this varies depending on a number of factors, but the simplest is to do `E_nu = E_lep + E_had`. This means we need to reconstruct the muon energy and the hadronic energy. The muon energy can either be reconstructed by ND-LAr if it is contained or with the TMS. The hadronic energy is usually estimated as the total visible energy not associated with the lepton. This can only be reconstructed if all the hadrons are contained within ND-LAr. Since this is a bit complex to check, we use an alternate definition that looks at the amount of energy outside 
+The muon energy can either be reconstructed by ND-LAr if it is contained or with the TMS. The hadronic energy is usually estimated as the total visible energy not associated with the lepton. This can only be reconstructed if all the hadrons are contained within ND-LAr. Since this is a bit complex to check, we use an alternate definition that looks at the amount of energy outside 
 
 # Official ND-LAr ND Physics Sample Cut
 
