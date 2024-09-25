@@ -28,3 +28,12 @@ The track matching checks if the start and end of the simple tracks (simple – 
 [TrackMatching3D_logic.pdf](https://github.com/user-attachments/files/16234380/TrackMatching3D_logic.pdf)
 
 On all hits that haven't made it into the simple tracks a clustering algorithm looks for clusters as well.
+
+(In lack of a better place for now)
+These are resolution plots for start and end point resolution of the reconstruction (without Kalman filter) compared to the truth. Created with performance_reco.py and run on the /pnfs/dune/persistent/users/kleykamp/nd_production_output/2023-10-24_test_geom_v_1.0.3/edep/FHC/00m/0l0/neutrino.0... file
+![Difference_Start_Z_hist](https://github.com/user-attachments/assets/ef8e9d8c-35a6-4438-82ac-887255695c7d)
+![Difference_End_Z_hist](https://github.com/user-attachments/assets/c0a80372-042d-4432-a8b4-f6910e6b7109)
+![Difference_Start_Y_hist](https://github.com/user-attachments/assets/29a732bf-dcab-45e9-ad0e-40d2457c7191)
+![Difference_End_Y_hist](https://github.com/user-attachments/assets/fa6b583f-1980-43a1-92bb-4562fe49ea89)
+![Difference_Start_X_hist](https://github.com/user-attachments/assets/fb0e85e5-9a0a-412b-ad32-8e58897ca93d)
+![Difference_End_X_hist](https://github.com/user-attachments/assets/3af65230-5ad8-4932-9f7b-ebb3b6075f4d)
