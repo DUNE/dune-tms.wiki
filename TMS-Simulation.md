@@ -4,7 +4,7 @@ The TMS simulation uses as input the edep sim files used in ND-LAr, and 2x2. A s
 
 # Dune-tms Det Sim
 
-The TMS uses scintillator bars. Each bar contains a wavelength shifting fiber (WSF) which connects to the SiPM readout on one end. The other side is assumed to be mirrored with 95% reflection efficiency. Edep sim calculates how much energy was deposited in each scintillator bar. The scintillator converts that energy into photons which are then absorbed by the WSF, and then reemitted at longer wavelength. They are then read out by the SiPMs and converted into a digital signal.
+The TMS uses scintillator bars. Each bar contains a wavelength shifting fiber (WSF) which connects to the SiPM readout on one end. The other side is assumed to be mirrored with 95% reflection efficiency. Edep sim calculates how much energy was deposited in each scintillator bar. The scintillator converts that energy into photons which are then absorbed by the WSF, and then reemitted at a longer wavelength. They are then read out by the SiPMs and converted into a digital signal.
 
 The purpose of the det sim is to add in the effects from the detector readout process. Broadly this has two main effects that need to be simulated: changes in hit energy and changes in hit time. On top of that, there are effects like noise, deadtime, and crosstalk that can be simulated. 
 
