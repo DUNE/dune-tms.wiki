@@ -1,6 +1,6 @@
 # Introduction
 
-The TMS simulation uses as input the edep sim files used in ND-LAr, and 2x2. A similar simulation is also used in the FD simulation. More technical details are provided in the `Genie and Edep Sim (Geant4) Stages` section below.
+The TMS simulation uses as input the edep sim files used in ND-LAr, and 2x2. A similar simulation is also used in the FD simulation. More technical details about those steps are provided in the `Genie and Edep Sim (Geant4) Stages` section below. The first section is specifically about the dune-tms det sim
 
 # Dune-tms Det Sim
 
