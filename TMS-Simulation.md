@@ -18,13 +18,13 @@ To convert the amount of energy deposited in a scintillator bar to a hit, it und
 
 ### Light Yield
 
-The energy deposited in edep sim is converted to raw number of true Photo-Electrons (PE). The light yield is expected to be around 50 PE / MeV for this scintillator. So `PE = E * 50 PE / MeV`.
+The energy deposited in edep sim is converted to raw number of true Photo-Electrons (PE). The light yield is expected to be around 50 PE / MeV for this scintillator. So `PE_{True} = E_{Dep} * 50 PE / MeV`.
 
 In the future, we want to add the Cherenkov component of the light as well. This is light that can also be absorbed by the WSF and contribute the total signal. It's expected to contribute a significant proportion of the energy observed.
 
 ### Birk's suppression
 
-Birk's suppression is an effect in scintillators where light yield is suppressed due to more energy being deposited in a small area. This has the largest effect on the relatively-high energy deposits from protons. The adjusted `PE = PE / (1 + B*dedx)` where the birk's parameter of 0.0905 mm / MeV is taken from Minerva.
+Birk's suppression is an effect in scintillators where light yield is suppressed due to more energy being deposited in a small area. This has the largest effect on the relatively-high energy deposits from protons. The adjusted `PE_{Suppressed} = PE_{True} / (1 + B*dedx)` where the birk's parameter of 0.0905 mm / MeV is taken from Minerva.
 
 ### Poisson throws
 The creation of photons from scintillation is a random process that follows poisson statistics. So this steps takes the true PE after birk's suppression and does a poisson throw with that mean.
