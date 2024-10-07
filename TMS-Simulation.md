@@ -10,7 +10,7 @@ The purpose of the det sim is to add in the effects from the detector readout pr
 
 ## Energy Dep to Hit
 To convert the amount of energy deposited in a scintillator bar to a hit, it undergoes a number of steps:
-0. Light yield
+1. Light yield
 1. Birk's suppression
 2. Poisson throws
 3. Fiber path adjustments
