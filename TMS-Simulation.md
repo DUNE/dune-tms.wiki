@@ -4,6 +4,49 @@ The TMS simulation uses as input the edep sim files used in ND-LAr, and 2x2. A s
 
 # Dune-tms Det Sim
 
+The TMS uses scintillator bars. Each bar contains a wavelength shifting fiber (WSF) which connects to the SiPM readout on one end. The other side is assumed to be mirrored with 95% reflection efficiency. Edep sim calculates how much energy was deposited in each scintillator bar. The scintillator converts that energy into photons which are then absorbed by the WSF, and then reemitted at longer wavelength. They are then read out by the SiPMs and converted into a digital signal.
+
+The purpose of the det sim is to add in the effects from the detector readout process. Broadly this has two main effects that need to be simulated: changes in hit energy and changes in hit time. On top of that, there are effects like noise, deadtime, and crosstalk that can be simulated. 
+
+## Energy Dep to Hit
+To convert the amount of energy deposited in a scintillator bar to a hit, it undergoes a number of steps:
+0. Light yield
+1. Birk's suppression
+2. Poisson throws
+3. Fiber path adjustments
+4. Hit merging, pedestal subtraction, and readout simulation
+
+### Light Yield
+
+The energy deposited in edep sim is converted to raw number of true Photo-Electrons (PE). The light yield is expected to be around 50 PE / MeV for this scintillator. So `PE = E * 50 PE / MeV`.
+
+In the future, we want to add the Cherenkov component of the light as well. This is light that can also be absorbed by the WSF and contribute the total signal. It's expected to contribute a significant proportion of the energy observed.
+
+### Birk's suppression
+
+Birk's suppression is an effect in scintillators where light yield is suppressed due to more energy being deposited in a small area. This has the largest effect on the relatively-high energy deposits from protons. The adjusted `PE = PE / (1 + B*dedx)` where the birk's parameter of 0.0905 mm / MeV is taken from Minerva.
+
+### Poisson throws
+The creation of photons from scintillation is a random process that follows poisson statistics. So this steps takes the true PE after birk's suppression and does a poisson throw with that mean.
+
+### Fiber path length adjustments
+Next, the PE are split into two possible paths (long and short) using a binomial distribution with a 50% probability of each. The long path assumes the photon traveled to the side opposite the readout, got mirrored with 95% efficiency, and then got read out. This greatly increases total path length of the photon.
+
+Using the respective path lengths of the photon, the energy deposited at the readout is calculated. This takes into account the exponential loss of energy given the attentuation length of 4.160m. An additional geometric correction of 1.8 is added to account for the additional path length the photon experiences as it bounces in the fiber. So `A = exp(-1.8 d / 4.160m)`, where `d` is the distance traveled. `d` is calculated separately for the long and short paths.
+
+We currently do not simulate (but plan to) the effect of short-range attentuation. This is an effect where additional light can be seen from energy deposits near the readout. This would be simulated with an additional attenuation term that has a smaller attentuation length.
+
+### Hit merging, pedestal subtraction, and readout simulation
+Finally, all hits on a channel within a single readout window are merged to simulate the readout. The start of the readout window is defined as when the first photon hits the readout. The photon timing simulation takes into account the 2 scintillating processes (3ns for scintillator bars and 20ns for WSF) and the additional path lengths from the fibers. The fibers have both the geometrical factor but also an index of refraction of 1.5 which reduces light speed. If the hit energy is not higher than the pedestal threshold (currently 3 PE), then the hit is removed to simulate pedestal subtraction.
+
+[Slides about optical model](https://indico.fnal.gov/event/58097/contributions/276419/attachments/171346/231058/Kleykamp_2023-09-26%20%281%29.pdf). [Slides about timing simulation](https://indico.fnal.gov/event/58155/contributions/259094/attachments/163526/216499/Kleykamp_2023-02-01_timing.pdf). 
+
+## Simulation of noise, deadtime, and crosstalk
+
+The simulation contains code to simulate deadtime, but it was only minimally validated. Currently, the readout is expected to have little or no deadtime. 
+
+There is no noise or crosstalk simulation currently. The noise rate is expected to be low enough that on average we expect six noise hits per time slice on average. That is based on the mu2e readout which has 600 noise hits per spill, assuming around 100 time slices per spill.
+
 # Genie and Edep Sim (Geant4) Stages
 
 There currently are two ways in which we can produce samples. The official "microprod" samples run on nersc, and the "old" technique that runs on the fermigrid. 
