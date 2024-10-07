@@ -37,7 +37,9 @@ Using the respective path lengths of the photon, the energy deposited at the rea
 We currently do not simulate (but plan to) the effect of short-range attentuation. This is an effect where additional light can be seen from energy deposits near the readout. This would be simulated with an additional attenuation term that has a smaller attentuation length.
 
 ### Hit merging, pedestal subtraction, and readout simulation
-Finally, all hits on a channel within a single readout window are merged to simulate the readout. The start of the readout window is defined as when the first photon hits the readout. The photon timing simulation takes into account the 2 scintillating processes (3ns for scintillator bars and 20ns for WSF) and the additional path lengths from the fibers. The fibers have both the geometrical factor but also an index of refraction of 1.5 which reduces light speed. If the hit energy is not higher than the pedestal threshold (currently 3 PE), then the hit is removed to simulate pedestal subtraction.
+Finally, all hits on a channel within a single readout window are merged to simulate the readout. The start of the readout window is defined as when the first photon hits the readout. The photon timing simulation takes into account the 2 scintillating processes (3ns for scintillator bars and 20ns for WSF) and the additional path lengths from the fibers. The fibers have both the geometrical factor but also an index of refraction of 1.5 which reduces light speed. 
+
+A gaussian random with mean 0 and signa 0.4 PE is added to simulate the readout noise. If the hit energy is not higher than the pedestal threshold (currently 3 PE), then the hit is removed to simulate pedestal subtraction. This is then converted into hit energy based on a rough calibration so that reco hit E ~ true hit E on average.
 
 [Slides about optical model](https://indico.fnal.gov/event/58097/contributions/276419/attachments/171346/231058/Kleykamp_2023-09-26%20%281%29.pdf). [Slides about timing simulation](https://indico.fnal.gov/event/58155/contributions/259094/attachments/163526/216499/Kleykamp_2023-02-01_timing.pdf). 
 
