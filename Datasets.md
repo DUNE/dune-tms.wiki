@@ -123,6 +123,16 @@ Geometries located in `/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/
 
 ***
 
+# Various TMS geometry
+
+Different width of TMS, off axis, XY layers in `/pnfs/dune/persistent/users/kyjung/Geometry`
+
+* Different Widths: `nd_hall_with_lar_tms_nosand_x6m.gdml`
+* XY layer: `nd_hall_with_lar_tms_nosand_7m_XY1.gdml`
+* off axis: `nd_hall_with_lar_tms_nosand_x6m+1m.gdml`
+
+Edep-sim files in `/pnfs/dune/persistent/users/kyjung/edep/FHC`, TMS_Reco in `/pnfs/dune/persistent/users/kyjung/tmsreco/FHC`
+***
 # Edep Sim and Other Files
 
 These datasets are edep sim files that can be used as input for ConvertToTMSTree.exe. These are useful when you want to update the reconstruction or detector simulation. These files are *not* tmsreco files and so cannot be used in `dune-tms/scripts/Reco scripts`. They are all 100 files of 1e15 pot each.
