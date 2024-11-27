@@ -14,7 +14,7 @@ The geometries used to create them are in
 ## LAr-only RHC sample
 This sample is RHC using geometry v3. It uses `volLArBath` so all events are generated exclusively on the LAr inside the LAr detector.
 ```
-merged file: /exp/dune/data/users/kleykamp/tmsreco_combined_files/2024-05-13_lar_only_rhc.tmsreco.root - 9.78e18 PoT
+merged file: /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2024-05-13_lar_only_rhc.tmsreco.root - 9.78e18 PoT
 unmerged and edep/genie files: /pnfs/dune/persistent/users/kleykamp/nd_production/2024-05-13_lar_only_rhc
 ```
 
