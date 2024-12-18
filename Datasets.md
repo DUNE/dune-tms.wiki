@@ -1,5 +1,12 @@
 # List of TMS datasets:
 
+## Magnus's Muon Samples for Module Orientation Studies
+
+```
+/exp/dune/data/users/mhandley/lar_starting_samples/muplus_gun_500_to_5000_MeV_flat_stereo.root
+/exp/dune/data/users/mhandley/lar_starting_samples/muplus_gun_500_to_5000_MeV_flat_hybrid.root
+```
+
 ## MicroProdN3p1
 `/pnfs/dune/persistent/users/abooth/nd-production/MicroProdN3p1`
 ```
