@@ -38,15 +38,6 @@ root [3] Truth_Info->GetEntries()
 (long long) 449446
 ```
 
-### MicroProdN3p1 with TMS part reprocessed using tag 2024-12-16_candidate
-
-```
-# Merged file (using only first 10 files in alphabetical order)
-/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/MicroProdN3p1_2024-12-16_candidate.tmsreco.root 
-# Unmerged files
-/pnfs/dune/persistent/users/kleykamp/nd_production/2024-12-17
-```
-
 ## MicroProdN1p2
 `/pnfs/dune/persistent/users/abooth/nd-production/MicroProdN1p2`
 
