@@ -1,5 +1,25 @@
 # List of TMS datasets:
 
+## MicroProdN3p1 (FHC) and MicroProdN1p2 (RHC) reprocessed using 2024-12-18_candidate
+
+```
+# Merged files with kalman filter
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/MicroProdN3p1_2024-12-18_candidate.tmsreco.root 
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/MicroProdN1p2_2024-12-18_candidate.tmsreco.root 
+
+# Unmerged files with kalman filter
+/pnfs/dune/persistent/users/kleykamp/nd_production/MicroProdN3p1_2024-12-18_candidate
+/pnfs/dune/persistent/users/kleykamp/nd_production/MicroProdN1p2_2024-12-18_candidate
+
+# Merged files without kalman filter
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/MicroProdN3p1_2024-12-18_candidate_without_kalman.tmsreco.root 
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/MicroProdN1p2_2024-12-18_candidate_without_kalman.tmsreco.root 
+
+# Unmerged files without kalman filter
+/pnfs/dune/persistent/users/kleykamp/nd_production/MicroProdN3p1_2024-12-18_candidate_without_kalman
+/pnfs/dune/persistent/users/kleykamp/nd_production/MicroProdN1p2_2024-12-18_candidate_without_kalman
+```
+
 ## Magnus's Muon Samples for Module Orientation Studies
 
 ```
