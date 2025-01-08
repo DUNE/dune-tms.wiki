@@ -1,5 +1,18 @@
 # List of TMS datasets:
 
+## Files using new geometry
+
+Merged files using the new geometry, which has matches the newer engineering design with thin, thick, and double thick steel. Run on Asa's branch `166-...` which has some adjustments to reco to allow for hybrid running. Stereo is run with and without kalman, while hybrid is run without kalman only because kalman is not supported yet.
+```
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
+  new_geom_hybrid_no_kalman_2025-01-08.tmsreco.root
+  new_geom_stereo_no_kalman_2025-01-08.tmsreco.root
+  new_geom_stereo_kalman_2025-01-08.tmsreco.root
+```
+Currently the unmerged files are [in this slack message](https://dunescience.slack.com/archives/C0183BT3W1W/p1736356382085659) though they will be moved somewhere permanent. The input edep sim files are 
+
+`/pnfs/dune/persistent/users/mdolce/Production/TMSGeometryStudy-hybrid/output/run-spill-build/TMSGeometryStudy_1E18_FHC.spill.nu/EDEPSIM_SPILLS/`
+
 ## MicroProdN3p1 (FHC) and MicroProdN1p2 (RHC) reprocessed using 2024-12-18_candidate
 
 ```
