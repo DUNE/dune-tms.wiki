@@ -8,6 +8,11 @@ Merged files using the new geometry, which has matches the newer engineering des
   new_geom_hybrid_no_kalman_2025-01-08.tmsreco.root
   new_geom_stereo_no_kalman_2025-01-08.tmsreco.root
   new_geom_stereo_kalman_2025-01-08.tmsreco.root
+
+N input files are 
+hybrid 189
+stereo_Kalman 249
+stereo_noKalman 256
 ```
 Currently the unmerged files are [in this slack message](https://dunescience.slack.com/archives/C0183BT3W1W/p1736356382085659) though they will be moved somewhere permanent. The input edep sim files are 
 
