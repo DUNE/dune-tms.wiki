@@ -2,7 +2,7 @@
 
 ## Files using new geometry
 
-Merged files using the new geometry, which has matches the newer engineering design with thin, thick, and double thick steel. Run on Asa's branch `166-...` which has some adjustments to reco to allow for hybrid running. Stereo is run with and without kalman, while hybrid is run without kalman only because kalman is not supported yet.
+Merged files using the new geometry, which has matches the newer engineering design with thin, thick, and double thick steel. Run on Asa's branch `166-...` which has some adjustments to correspond to the different geometry. Stereo is run with and without kalman, while hybrid is run without kalman only because kalman is not supported yet.
 ```
 /pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/
   new_geom_hybrid_no_kalman_2025-01-08.tmsreco.root
