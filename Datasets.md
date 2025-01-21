@@ -1,5 +1,15 @@
 # List of TMS datasets:
 
+## Hybrid Sample with XBar Det Sim Fix 
+
+File reflecting [this PR](https://github.com/DUNE/dune-tms/pull/193):
+```
+# 19 input files are hadded
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2025-01-20_hybrid_with_xbar_fix.root
+# Input files: runs 1-20 (excluding run 2), with kalman filter set to off in config
+/pnfs/dune/persistent/users/mdolce/Production/TMSGeometryStudy-hybrid/output/run-spill-build/TMSGeometryStudy_1E18_FHC.spill.nu/
+```
+
 ## Files using new geometry
 
 Merged files using the new geometry, which has matches the newer engineering design with thin, thick, and double thick steel. Run on Asa's branch `166-...` which has some adjustments to correspond to the different geometry. Stereo is run with and without kalman, while hybrid is run without kalman only because kalman is not supported yet.
