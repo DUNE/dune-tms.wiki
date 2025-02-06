@@ -56,7 +56,7 @@ Edep sim files:
 /exp/dune/data/users/mhandley/lar_starting_samples/muplus_gun_500_to_5000_MeV_flat_hybrid.root
 ```
 
-## MicroProdN3p1
+## MicroProdN3p1 (FHC)
 `/pnfs/dune/persistent/users/abooth/nd-production/MicroProdN3p1`
 ```
 /pnfs/dune/persistent/users/kleykamp/dune-tms/MicroProdN3p1.tmsreco.root
@@ -66,7 +66,7 @@ root [3] Truth_Info->GetEntries()
 (long long) 449446
 ```
 
-## MicroProdN1p2
+## MicroProdN1p2 (RHC)
 `/pnfs/dune/persistent/users/abooth/nd-production/MicroProdN1p2`
 
 ## Magnus's muon samples
