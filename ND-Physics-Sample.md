@@ -7,9 +7,14 @@ The muon energy can either be reconstructed by range if it is contained within N
 # Official ND-LAr ND Physics Sample Cut
 
 ## Cut overview
-The fiducial volume cut is defined as being 50cm from ND-LAr active region's edge, except downstream where it's 150cm. The upstream cut actually is to reject photons from background upstream interactions. Downstream 150cm is 11 radiation lengths of photons, so that's to see nu+e interactions, at least according to [this talk by Chris](https://docs.dunescience.org/cgi-bin/sso/RetrieveFile?docid=13133&filename=chris_20180220_ArCubeShort.pdf&version=1)
+LAr has 3 regions we care about
+* **Active region** - The region that the ND-LAr can detect
+* **Fiducial region** - dx,dy,dz is 50cm inside active region, downstream is 150cm*
+* **Shell region** - AKA collar, which 30cm from all edges of the active region. If more than 30 MeV of hadronic E is measured in there, the hadronic component is said to be uncontained
 
-On top of that, the hadronic containment cut is that <30 MeV total hadronic energy was deposited in the outer 30cm of the active region. This was chosen by some study (not sure which exactly) to give us mostly contained hadrons for the purposes of calculating E_had
+*This is 11 radiation lengths of photons, and is to make sure we see nu+e interactions if the photon reacts further downstream. See [this talk by Chris](https://docs.dunescience.org/cgi-bin/sso/RetrieveFile?docid=13133&filename=chris_20180220_ArCubeShort.pdf&version=1) for more information.
+
+On top of that, the hadronic containment cut is that <30 MeV total hadronic energy was deposited in the shell region. This was chosen by some study (not sure which exactly) to give us mostly contained hadrons for the purposes of calculating E_had
 
 ## Sources:
 50cm upstream and 150 downstream cut:
