@@ -7,7 +7,11 @@ ConvertToTMSTree.exe /pnfs/dune/persistent/users/kleykamp/nd_production/2024-04-
 # Lar-only but not from nersc
 ConvertToTMSTree.exe /pnfs/dune/persistent/users/kleykamp/nd_production/2024-05-13_lar_only_rhc/edep/RHC/00m/00/antineutrino.0_1715654453.edep.root
 ```
-All cases should complete within a reasonable time. The output can then be inspected with scripts. We're still working on them. The code is on the branch `kleykamp_validation`. In `scripts/Validation` first run `setup.sh` to setup dune plotting utils, then you can do
+All cases should complete within a reasonable time. The output can then be inspected with scripts.
+
+
+# Validation sripts
+We're still working on them. The code is on the branch `kleykamp_validation`. In `scripts/Validation` first run `setup.sh` to setup dune plotting utils, then you can do
 ```bash
 ./run_validation.sh <input tmsreco.root file>
 ```
