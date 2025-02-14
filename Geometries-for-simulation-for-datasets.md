@@ -27,7 +27,7 @@ x: 1.850 m, y: 4.7 m, z: 0.015 m (thin), 0.040 m (thick), 0.080 m (double thick)
 
 **Positions**
 * Stereo
-  * 6 modules next to each other per layer with 14 mm gap in between each
+  * 6 modules next to each other per layer with 14 mm gap in between each, each module tilted by 3°, alternating by layer
 
 * Horizontal(X)
   * 6 modules per layer, two stacks of three, 1 mm gap in between the two stacks and 14 mm gap in between the vertically stacked modules
