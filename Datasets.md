@@ -1,5 +1,18 @@
 # List of TMS datasets:
 
+## Sample with a realistic B field
+
+```bash
+895 files with 1e16 pot each. LAr-only, RHC, genie v3_04_00, AR2320i00000
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2025-02-18_real_b_field_tms.root 
+
+Geometry:
+/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2024-02-14_b-field_map/nd_hall_with_lar_tms_sand.gdml --manual_geometry_override nd_hall_with_lar_tms_sand.gdml 
+B-field map:
+/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2024-02-14_b-field_map/B-field_mapv4.txt
+```
+This B-field map was v4 created by ANL. It's created on an older version of the geometry, so we're not 100% clear if the map will line up with the geometry correctly. Learn more about defining an arbitrary b-field map [here](https://github.com/ClarkMcGrew/edep-sim?tab=readme-ov-file#auxiliary-field-to-define-the-electric-and-magnetic-field).
+
 ## Hybrid Sample with XBar Det Sim Fix 
 
 File reflecting [this PR](https://github.com/DUNE/dune-tms/pull/193):
