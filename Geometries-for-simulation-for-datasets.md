@@ -1,4 +1,9 @@
-Placeholder for the wiki page which will come soon
+## Double first scintillator layer (February '25)
+- only for hybrid of **First thin, thick and double thick geometry**
+- added a single scintillator layer (V) in front of the first thin scintillator layer
+ - position in z: 11134 mm
+ - number of thin scintillator layers: 51
+- the rest stays the same
 
 ## First thin, thick and double thick geometry (created in November '24)
 ### Steel
