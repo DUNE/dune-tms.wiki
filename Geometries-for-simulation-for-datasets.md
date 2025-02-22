@@ -23,19 +23,19 @@ x: 1.850 m, y: 4.7 m, z: 0.015 m (thin), 0.040 m (thick), 0.080 m (double thick)
 **Dimensions**
 
 * Stereo 
-  * Bar: x: 36 mm, y: 3.3 m, z: 17 mm
-  * Module (32 bars): x: 36 mm * 32, y: 3.3 m, z: 17 mm
+  * Bar: x: 36 mm, y: 3.15 m, z: 16 mm
+  * Module (32 bars): x: 36 mm * 32, y: 3.15 m, z: 16 mm
 
 * Horizontal(X) 
-  * Bar: x: 3.5 m, y: 36 mm, z: 17 mm
-  * Module (32 bars): x: 3.5 m, y: 36 mm * 32, z: 17 mm
+  * Bar: x: 3.65 m, y: 36 mm, z: 16 mm
+  * Module (32 bars): x: 3.65 m, y: 36 mm * 32, z: 16 mm
 
 **Positions**
 * Stereo
-  * 6 modules next to each other per layer with 14 mm gap in between each, each module tilted by 3°, alternating by layer
+  * 6 modules next to each other per layer with 6 mm gap in between each, each module tilted by 3°, alternating by layer
 
 * Horizontal(X)
-  * 6 modules per layer, two stacks of three, 1 mm gap in between the two stacks and 14 mm gap in between the vertically stacked modules
+  * 6 modules per layer, two stacks of three, 25 mm gap in between the two stacks and 12 mm gap in between the vertically stacked modules
 
 * First layer at z: 11185 mm (before the first thin steel layer)
 * First before thick layer at z: 14435 mm, first before double thick layer at z: 17495 mm
