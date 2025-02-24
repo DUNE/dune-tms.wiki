@@ -35,6 +35,7 @@ x: 1.850 m, y: 4.7 m, z: 0.015 m (thin), 0.040 m (thick), 0.080 m (double thick)
 * First before thick layer at z: 14435 mm, first before double thick layer at z: 17495 mm
 * Last layer at z: 18535 mm after last double thick steel layer
 
+# 'Simulation' versions
 ## Double first scintillator layer (February '25)
 - only for hybrid of **First thin, thick and double thick geometry**
 - added a single scintillator layer (V) in front of the first thin scintillator layer
