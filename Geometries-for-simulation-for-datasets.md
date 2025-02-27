@@ -61,7 +61,7 @@ x: 1.850 m, y: 4.7 m, z: 0.015 m (thin), 0.040 m (thick), 0.080 m (double thick)
 **Dimensions**
 
 * Stereo 
-  * Bar: x: 36 mm, y: 3.3 m, z: 16 mm
+  * Bar: x: 36 mm, y: 3.3 m, z: 17 mm
   * Module (32 bars): x: 36 mm * 32, y: 3.3 m, z: 17 mm
 
 * Horizontal(X) 
