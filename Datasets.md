@@ -1,15 +1,24 @@
 # List of TMS datasets:
 
-## Sample with a realistic B field
+## Samples with a realistic B field
 
 ```bash
-895 files with 1e16 pot each. LAr-only, RHC, genie v3_04_00, AR2320i00000
-/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2025-02-18_real_b_field_tms.root 
-
-Geometry:
-/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2024-02-14_b-field_map/nd_hall_with_lar_tms_sand.gdml --manual_geometry_override nd_hall_with_lar_tms_sand.gdml 
-B-field map:
+# Both files use the same B-field map:
 /pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2024-02-14_b-field_map/B-field_mapv4.txt
+# 2025-02-28 applies it only to the TMS steel, while 2025-02-18 applies it to the whole TMS.
+
+# 705 files with 1e16 pot each. LAr-only, RHC, genie v3_04_00, AR2320i00000
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2025-02-28_real_b_field_tms_fix.root
+# This one applies the field only to the steel. Since the scintillator component is ~1/70th the size, we can ignore it for now.
+# Geometry:
+/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2025-02-28_b-field_ma[/nd_hall_with_lar_tms_sand.gdml 
+
+# 895 files with 1e16 pot each. LAr-only, RHC, genie v3_04_00, AR2320i00000
+# This one is incorrect because the B-field is applied to the whole TMS. That means the scintillator gets the same
+# field as the steel. IRL, the scint gets about 1/70th the field. So this one has too big a field so the tracks curve too much.
+/pnfs/dune/persistent/users/kleykamp/tmsreco_combined_files/2025-02-18_real_b_field_tms.root 
+# Geometry:
+/pnfs/dune/persistent/physicsgroups/dunendsim/geometries/candidates/2024-02-14_b-field_map/nd_hall_with_lar_tms_sand.gdml
 ```
 This B-field map was v4 created by ANL. It's created on an older version of the geometry, so we're not 100% clear if the map will line up with the geometry correctly. Learn more about defining an arbitrary b-field map [here](https://github.com/ClarkMcGrew/edep-sim?tab=readme-ov-file#auxiliary-field-to-define-the-electric-and-magnetic-field).
 
