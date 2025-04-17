@@ -22,6 +22,20 @@
 ```
 This B-field map was v4 created by ANL. It's created on an older version of the geometry, so we're not 100% clear if the map will line up with the geometry correctly. Learn more about defining an arbitrary b-field map [here](https://github.com/ClarkMcGrew/edep-sim?tab=readme-ov-file#auxiliary-field-to-define-the-electric-and-magnetic-field).
 
+## Files using the new geometry and XBar Det Sim Fix
+
+Edep-Sim files for stereo case: `/pnfs/dune/persistent/users/pnehm/Production/TMSstereo_1E18_FHC-stereo/`...
+Edep-Sim files for hybrid case (every 3rd layer horizontal starting with first one): `/pnfs/dune/persistent/users/pnehm/Production/TMShybrid_1E18_FHC-hybrid/`...
+Reconstructed files for both (potential problems still in there, reconstruction date: 2025-04-09, branch 166-...) [without Kalman filter!!!] at `/pnfs/dune/scratch/users/pnehm/stereo/production_stereo/tmsreco/FHC/00m/`... and `/pnfs/dune/scratch/users/pnehm/hybrid/production_hybrid/tmsreco/FHC/00m/`...
+
+## Files using the new geometry with double scintillator layer in first layer and XBar Det Sim Fix
+
+Every 3rd, 5th, 7th, ..., 17th layer being a horizontal layer. First layer is V, then horizontal -> steel -> UVX...
+Replace <xth> with number as given above.
+
+Edep-Sim files at: `/pnfs/dune/persistent/users/pnehm/Production/TMS<xth>_1E18_FHC/`...
+Reconstructed files (potential problems still in there, reconstruction date: 2025-04-09, branch adapt-to-...) [without Kalman filter!!!] at `/pnfs/dune/scratch/users/pnehm/<xth>/production_<xth>/tmsreco/FHC/00m/`...
+
 ## Hybrid Sample with XBar Det Sim Fix 
 
 File reflecting [this PR](https://github.com/DUNE/dune-tms/pull/193):
