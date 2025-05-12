@@ -75,5 +75,13 @@ tune=AR23_20i_00_000
 ## Technical details about "old" production scripts version
 Genie v3.02 `G1810a0211a` tune with edep sim v3.2. By default, it uses the `Flux/g4lbne/v3r5p4/QGSP_BERT/OptimizedEngineeredNov2017` flux
 
+# Understanding hit times
+
+The hit time is delayed by 4 factors:
+1. fast scintillation (avg ~2ns for single PE)
+1. wsf scintillation (avg ~20ns for single PE hits, but more photons reduces this)
+1. photon count (more photons -> more chances at prompt light, less photons -> more chance at delaying a full 20ns or more)
+1. fiber length delay (light travels through fiber at like c/(1.8*1.5).
+So if this was a low PE hit that was far away, then it would be delayed quite a bit.
 
 
