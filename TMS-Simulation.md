@@ -82,6 +82,7 @@ The hit time is delayed by 4 factors:
 1. wsf scintillation (avg ~20ns for single PE hits, but more photons reduces this)
 1. photon count (more photons -> more chances at prompt light, less photons -> more chance at delaying a full 20ns or more)
 1. fiber length delay (light travels through fiber at like c/(1.8*1.5).
+
 So if this was a low PE hit that was far away, then it would be delayed quite a bit.
 
 
