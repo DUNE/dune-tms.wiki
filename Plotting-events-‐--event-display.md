@@ -31,6 +31,7 @@ Sometimes you need to look at the lower level information e.g. for debugging pur
 
 ![spill_000_012_00](https://github.com/user-attachments/assets/ff891458-4d89-4eb1-84a6-221c402a3dd9)
 
+Can be combined with `--spillnum` and/or `--hists`.
 
 
 Reach out to Asa Nehm on slack or via email for questions, or reach out to the `#nd-muon-spectrometer(-code)` channel on slack.
