@@ -33,4 +33,4 @@ Sometimes you need to look at the lower level information e.g. for debugging pur
 
 
 
-Reach out to Asa Nehm on slack or via email, or reach out to the `#nd-muon-spectrometer(-code)` channel on slack.
+Reach out to Asa Nehm on slack or via email for questions, or reach out to the `#nd-muon-spectrometer(-code)` channel on slack.
