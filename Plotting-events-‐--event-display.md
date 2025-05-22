@@ -32,4 +32,4 @@ Sometimes you need to look at the lower level information e.g. for debugging pur
 ![spill_000_012_00](https://github.com/user-attachments/assets/ff891458-4d89-4eb1-84a6-221c402a3dd9)
 
 ### Questions
-Reach out to Asa Nehm 
+Reach out to Asa Nehm on slack or via email, or reach out to the nd-muon-spectrometer(-code) channel.
