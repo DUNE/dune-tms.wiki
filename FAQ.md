@@ -23,7 +23,7 @@ That's likely on the datasets page. If it's not there, please add it or contact 
 See the [online visualizer](https://dune.github.io/dunendggd/). See also [geometry wiki](https://github.com/DUNE/dunendggd/wiki) and [geometry slack](https://dunescience.slack.com/archives/C0500L3MXCP)
 
 ### What is the fiducial volume of the TMS/LAr
-We define the fiducial volume in the [reco config](https://github.com/DUNE/dune-tms/blob/main/config/TMS_Default_Config.toml#L106), but note that they are currently (as of 2024-08-12) setup for geometry v3. For TMS, these numbers reflect the locations where there is overlapping scintillator, and doesn't include the steel components. For the volume of TMS including steel, see [TMS_Start/End_Exact in TMS_Constants.h](https://github.com/DUNE/dune-tms/blob/main/src/TMS_Constants.h#L64-L67)
+The current simulation geometries are described [here](Geometries-for-simulation-for-datasets). We define the fiducial volume in the [reco config](https://github.com/DUNE/dune-tms/blob/main/config/TMS_Default_Config.toml#L106), but note that they are currently (as of 2024-08-12) setup for geometry v3. For TMS, these numbers reflect the locations where there is overlapping scintillator, and doesn't include the steel components. For the volume of TMS including steel, see [TMS_Start/End_Exact in TMS_Constants.h](https://github.com/DUNE/dune-tms/blob/main/src/TMS_Constants.h#L64-L67)
 
 ## Coding
 ### Should I write scripts in python or c++?
