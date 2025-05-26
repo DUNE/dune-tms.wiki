@@ -7,7 +7,9 @@ In the most basic case, it will create plots like this one.
 
 To do this, after sourcing `setup_FNAL.gov` in `dune-tms` at the gpvms to set the correct environment, put something like this in the commandline
 
-`python3 scripts/Reco/draw_spill_3D_projections.py --outdir <path/to/output/folder/ --input_filename <path/to/input/file_RecoCandidates_Hough_Cluster1.root`
+```
+python3 scripts/Reco/draw_spill_3D_projections.py --outdir <path/to/output/folder/ --input_filename <path/to/input/file_RecoCandidates_Hough_Cluster1.root
+```
 
 # Options in the script
 ## Spillnumber
