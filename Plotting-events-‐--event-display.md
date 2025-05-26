@@ -5,7 +5,14 @@ In the most basic case, it will create plots like this one.
 
 ![spill_001_027_00](https://github.com/user-attachments/assets/5019aa40-3c4f-4b78-b7f8-b5ce01eab8da)
 
-To do this, after sourcing `setup_FNAL.gov` in `dune-tms` at the gpvms to set the correct environment, put something like this in the commandline
+First you need to set up (at the gpvms) everything correctly in `dune-tms/`. To do this
+```
+source setup_FNAL.sh
+spack load py-packaging
+spack load py-numpy
+spack load py-matplotlib
+```
+Now to create event displays, put something like this in the command-line
 
 ```
 python3 scripts/Reco/draw_spill_3D_projections.py --outdir <path/to/output/folder/ --input_filename <path/to/input/file_RecoCandidates_Hough_Cluster1.root
