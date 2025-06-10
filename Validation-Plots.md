@@ -2,6 +2,7 @@
 
 The validation scripts are currently being developed on the `kleykamp_validation` branch. To use them:
 
+0. Setup the `kleykamp_validation` branch of dune-tms according to [[Software Installation and Dependencies]]
 1. Navigate to the `scripts/Validation` directory.
 2. Run `setup.sh` to set up DUNE plotting utilities.
 3. Execute `run_validation.sh` with the following arguments:
