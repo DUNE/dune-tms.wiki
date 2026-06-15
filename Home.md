@@ -8,7 +8,7 @@ This/wiki serves as a comprehensive documentation hub for all things related to 
 - Learn about the `Truth_Info` tree in tmsreco output files: [Truth_Info](Truth_Info).
 
 **Understanding Dune-TMS:**
-- Familiarize yourself with a [primer on dune-tms code](dune‐tms-Primer).
+- Familiarize yourself with a [primer on dune-tms code](dune-tms-Primer).
 - Before making Pull Requests (PR), ensure you've run some tests. See our guide on [validating changes](Validating-Changes).
 - Explore the available [Datasets](Datasets).
 
