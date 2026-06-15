@@ -1,184 +1,166 @@
 # `Truth_Info` TTree
 
-The `Truth_Info` TTree contains **truth-level (generator/Geant4)** information for each interaction in the event. It is aligned entry-by-entry with the `Reco_Tree` and `Line_Candidates` trees. There's also the `Truth_Spill` tree which is similar but has no reco-matching stuff and is aligned to the spill.
+Last revised: 2026-06-15
 
-> ⚠️ Do **not** use this tree for reconstruction-level plots, except where no reco exists (e.g. LAr tracks). For example, use `PositionLArEnd` to match to the TMS in absence of LAr reco.
+`Truth_Info` is the slice/reconstruction-associated truth-summary tree. Use it mainly to connect reconstructed tracks in [`Reco_Tree`](Reco_Tree) back to authoritative particle and vertex truth in [`Truth_Spill`](Truth_Spill).
 
-📌 Branch definitions:  
-https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp#L238
+Branch names below were checked against [`src/TMS_TreeWriter.cpp`](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp).
 
----
+## Strong usage rule
 
-## ⚠️ General Usage Notes
+For new analyses:
 
-- In cases of pileup, the interaction with the most visible energy deposited in the TMS during the time slice will be used for branches with only one option.
-- Most reconstruction related quantities only care about what was reconstructed, not which during which interaction. Use *Truth-Reco Track Matching* variables.
+- Use [`Truth_Spill`](Truth_Spill) for full particle and vertex truth.
+- Use `Truth_Info` for reco-to-truth matching, slice-level summaries, and true-hit debugging.
+- Use `RecoTrackPrimaryParticle*` and `RecoTrackSecondaryParticle*` as summaries of the top truth contributors to each reconstructed track. For the full particle record, use `Truth_Spill`.
 
----
+The most important `Truth_Info` branches are the reco-track matching branches, especially:
 
-## 🚀 High Level Overview
+- `RecoTrackPrimaryParticleIndex`
+- `RecoTrackSecondaryParticleIndex`
+- `RecoTrackTrueVisibleEnergy`
+- `RecoTrackPrimaryParticleTrueVisibleEnergy`
+- `RecoTrackSecondaryParticleTrueVisibleEnergy`
 
-The `Truth_Info` TTree contains:
-- **Truth-matched information for the reco tracks** - see *Truth-Reco Track Matching*
-- **Neutrino information** - see *Incoming Neutrino Information*
-- **Particle by particle information** - see *Other Particles in the Interaction*
+The particle indices refer to the particle arrays in `Truth_Spill` for the corresponding spill.
 
----
+## Entry alignment
 
-## 🗂️ Event Metadata
+`Truth_Info` is filled with `Reco_Tree` and `Line_Candidates` for reconstructed events/time slices.
 
-| Branch | Description |
-|--------|-------------|
-| `EventNo`, `SpillNo`, `RunNo` | Basic identifiers for the current event/spill/run |
-| `TruthInfoIndex` | Index of this event in `Truth_Info` |
-| `TruthInfoNSlices` | Number of slices this event was divided into |
-| `nPrimaryVertices` | Number of primary vertices in the spill |
-| `HasPileup` | Whether multiple interactions are present |
+`Truth_Spill` is spill-level. Use `TruthInfoIndex` and `TruthInfoNSlices` in `Truth_Spill` to connect spill-level truth to the relevant `Truth_Info` slices.
 
----
+## Shared event metadata
 
-## 🔗 Truth-Reco Track Matching
+These branches are also present in `Truth_Spill`:
 
-A reco track may be composed of energy from multiple particles. The one contributing most visible energy is labeled the **primary**.
+| Branch | Meaning |
+| --- | --- |
+| `EventNo` | Event number |
+| `SpillNo` | Spill number |
+| `RunNo` | Normalized run number for event-level use |
+| `IsCC` | Whether the selected interaction is charged-current |
+| `Interaction` | GENIE reaction string |
+| `TruthInfoIndex` | For spill entries, first associated `Truth_Info` entry |
+| `TruthInfoNSlices` | Number of associated `Truth_Info` slices |
+| `nPrimaryVertices` | Number of primary vertices |
+| `HasPileup` | Whether multiple vertices are present |
+| `NeutrinoPDG` | Incoming neutrino PDG code |
+| `NeutrinoP4` | Incoming neutrino four-momentum `[px, py, pz, E]` |
+| `NeutrinoX4` | Incoming neutrino four-position `[x, y, z, t]` |
 
-| Branch | Description |
-|--------|-------------|
+## Lepton and dominant-vertex summary
+
+These branches summarize the selected/dominant interaction in the time slice. In pileup, branches with only one value generally correspond to the vertex depositing the most visible energy in the slice.
+
+| Branch | Meaning |
+| --- | --- |
+| `nParticles` | Number of true particles seen by this event object |
+| `LeptonPDG` | Outgoing lepton PDG code |
+| `LeptonP4` | Outgoing lepton four-momentum `[px, py, pz, E]` |
+| `LeptonX4` | Outgoing lepton four-position `[x, y, z, t]` |
+| `MuonP4` | True muon birth four-momentum, when a fundamental muon is found |
+| `Muon_Vertex` | True muon birth position |
+| `Muon_Death` | True muon death position |
+| `Muon_TrueKE` | True muon kinetic energy |
+| `Muon_TrueTrackLength` | True muon track length / areal-density-like range quantity |
+
+## Slice energy summaries
+
+These branches are useful for pileup and time-slicer studies.
+
+| Branch | Meaning |
+| --- | --- |
+| `VertexIdOfMostEnergyInEvent` | Vertex ID with most visible energy in this event/slice |
+| `VisibleEnergyFromVertexInSlice` | Visible energy from the dominant vertex in this slice |
+| `TotalVisibleEnergyFromVertex` | Total visible energy from that vertex |
+| `VisibleEnergyFromOtherVerticesInSlice` | Visible energy in the slice from other vertices |
+| `VertexVisibleEnergyFractionInSlice` | Fraction of that vertex's total visible energy captured in the slice |
+| `PrimaryVertexVisibleEnergyFraction` | Fraction of slice visible energy from the dominant vertex |
+| `LArOuterShellEnergy` | Energy in LAr shell/collar |
+| `LArTotalEnergy` | Total LAr energy |
+| `TotalNonTMSEnergy` | Total non-TMS energy |
+| `LArOuterShellEnergyFromVertex` | LAr shell/collar energy from dominant vertex |
+| `LArTotalEnergyFromVertex` | LAr energy from dominant vertex |
+| `TotalNonTMSEnergyFromVertex` | Non-TMS energy from dominant vertex |
+
+## Reco-track truth matching
+
+A reconstructed track can contain visible energy from more than one truth particle. `Truth_Info` labels the particle contributing the most visible energy as the primary particle for that reco track, and the second-largest contributor as the secondary particle.
+
+| Branch | Meaning |
+| --- | --- |
 | `RecoTrackN` | Number of reconstructed tracks |
-| `RecoTrackTrueVisibleEnergy` | Total true energy in reco hits |
-| `RecoTrackPrimaryParticleIndex` | Index into `PDG[]` of dominant truth particle |
-| `RecoTrackPrimaryParticleTrueVisibleEnergy` | Energy from primary particle |
-| `RecoTrackSecondaryParticleIndex` | Same as above, for secondary |
-| `RecoTrackSecondaryParticleTrueVisibleEnergy` | Energy from secondary particle |
-| `RecoTrackPrimaryParticleTrueMomentumTrackStart` | Start momentum 4-vector of matched truth particle |
-| `RecoTrackPrimaryParticleTrueMomentumTrackEnd` | End momentum 4-vector |
-| `RecoTrackPrimaryParticleTruePositionTrackStart` | Start position (closest in Z to reco start) |
-| `RecoTrackPrimaryParticleTruePositionTrackEnd` | End position (closest in Z to reco end) |
+| `RecoTrackTrueVisibleEnergy[i]` | Total true visible energy in reco track `i` |
+| `RecoTrackPrimaryParticleIndex[i]` | Index of dominant truth particle in `Truth_Spill` particle arrays |
+| `RecoTrackPrimaryParticleTrueVisibleEnergy[i]` | Visible energy in the reco track from the primary truth particle |
+| `RecoTrackPrimaryParticleTrueNHits[i]` | Number of hits in the reco track from the primary truth particle |
+| `RecoTrackSecondaryParticleIndex[i]` | Index of second-largest truth contributor in `Truth_Spill` particle arrays |
+| `RecoTrackSecondaryParticleTrueVisibleEnergy[i]` | Visible energy from the secondary truth particle |
+| `RecoTrackSecondaryParticleTrueNHits[i]` | Number of hits from the secondary truth particle |
+| `RecoTrackNHits[i]` | Number of reco hits in track `i` |
+| `RecoTrackTrueHitPosition[i][hit][4]` | Truth position associated with reco-track hits |
 
-📌 Full list is here:  
-https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp#L344
+## Matched-particle summaries
 
----
+The `RecoTrackPrimaryParticle*` branches describe the true particle that contributed the most visible energy to each reconstructed track. The `RecoTrackSecondaryParticle*` branches describe the true particle with the second-highest visible-energy contribution.
 
-## 🧊 Incoming Neutrino Information
+These branches summarize the top two truth contributors to each reconstructed track. `dune-tms` does **not** save equivalent per-track summaries for the third, fourth, etc. truth particles contributing to the same reco track.
 
-| Branch         | Description |
-|----------------|-------------|
-| `Interaction`  | GENIE reaction string. E.g. `[CC]QES`, `[NC]dis`, etc. |
-| `IsCC`         | 1 = Charged Current; 0 = Neutral Current |
-| `NeutrinoPDG`  | PDG code: 12 = νₑ, 14 = ν_μ |
-| `NeutrinoP4`   | Neutrino 4-momentum: Px, Py, Pz, Energy |
-| `NeutrinoX4`   | Neutrino 4-position: X, Y, Z, Time |
-
----
-
-## 🧪 Outgoing Lepton Information
-
-Only filled if a vertex deposited visible energy in the TMS. In pileup, selects lepton whose vertex deposited the highest visible energy in the TMS.
-
-| Branch              | Description |
-|---------------------|-------------|
-| `LeptonPDG`         | PDG code |
-| `LeptonP4`, `LeptonX4` | 4-momentum and 4-position |
-| `MuonP4`            | Muon starting 4-momentum |
-| `Muon_Vertex`       | Starting 4-position |
-| `Muon_Death`        | Stopping 4-position |
-| `Muon_TrueKE`       | True starting kinetic energy |
-| `Muon_TrueTrackLength` | Track length weighted by areal density |
-
----
-
-## 🚧 Fiducial Volume Flags
-
-Use these flags to select interactions/particles that are within the LAr or TMS fiducial regions.
-- **Start** - Starts in the region
-- **Touch** - Touches the region at some point in its lifespan
-- **End** - Ends in the region
-
-### Per interaction:
-- `InteractionTMSFiducial`, `InteractionLArFiducial`
-### Per particle:
-- `TMSFiducialStart[i]`, `TMSFiducialTouch[i]`, `TMSFiducialEnd[i]`
-- `LArFiducialStart[i]`, `LArFiducialTouch[i]`, `LArFiducialEnd[i]`
-### Per reco track:
-- `RecoTrackPrimaryParticleTMSFiducialStart[i]`, `RecoTrackPrimaryParticleTMSFiducialTouch[i]`, `RecoTrackPrimaryParticleTMSFiducialEnd[i]`
-- `RecoTrackPrimaryParticleLArFiducialStart[i]`, `RecoTrackPrimaryParticleLArFiducialTouch[i]`, `RecoTrackPrimaryParticleLArFiducialEnd[i]`
-
----
-
-## 🧬 Other Particles in the Interaction
-
-| Branch         | Description |
-|----------------|-------------|
-| `nTrueParticles`   | Total number of GENIE truth particles |
-| `PDG`              | PDG code (13 = μ⁻, -13 = μ⁺, etc.) |
-| `TrackId`          | Track ID |
-| `VertexID`         | Vertex this particle originates from |
-| `Parent`           | Parent particle index (-1 = primary) |
-| `TrueVisibleEnergy`| Visible energy deposited in TMS |
-| `BirthMomentum`, `DeathMomentum` | True birth/death 4-momentum (death may be unreliable) |
-| `BirthPosition`    | Creation position (or death, depending) |
-| `TrueVisibleEnergy[i]` | Energy deposited in the TMS |
-| `TrueVisibleEnergyInSlice[i]` | Energy deposited in the selected slice |
-| `TruePathLength[i]`, `TruePathLengthIgnoreY[i]` | Track length in space and projected |
-| `TruePathLengthInTMS[i]`, `TruePathLengthInTMSIgnoreY[i]` | Same, but only in TMS volume |
-
----
-
-## 📌 Key Position & Momentum Points
-
-For detector geometry analysis and matching, these branches store particle position and momentum at specific detector boundaries:
-
-| Region       | Position Branch      | Momentum Branch      |
-|--------------|----------------------|----------------------|
-| LAr Start    | `PositionLArStart`   | `MomentumLArStart`   |
-| LAr End      | `PositionLArEnd`     | `MomentumLArEnd`     |
-| TMS Start    | `PositionTMSStart`   | `MomentumTMSStart`   |
-| TMS End      | `PositionTMSEnd`     | `MomentumTMSEnd`     |
-
-Additional special regions include:
-- Thin section of TMS
-- First two TMS planes
-- Z-crossings at LAr-TMS boundaries
-
-📎 Related references:
-- [Detector diagram – Slide 4](https://indico.fnal.gov/event/64284/contributions/289036/attachments/176723/240279/Kleykamp_2024-04-12.pdf)
-- [Definition in code](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp#L306C1-L311C105)
-
----
-
-## ⚖️ Interaction Energy Fractions (Time Slice Tuning)
-
-These are used to tune the time-slicer: maximize energy from one vertex, minimize from others (pileup).
-
-| Branch | Description |
-|--------|-------------|
-| `VertexIdOfMostEnergyInEvent` | Vertex depositing most energy in slice |
-| `TotalVisibleEnergyFromVertex` | Total energy from dominant vertex |
-| `VisibleEnergyFromVVerticesInSlice`, `VisibleEnergyFromUVerticesInSlice` | Combined visible energy from all contributing vertices |
-| `VertexVisibleEnergyFractionInSlice` | Fraction of primary vertex's energy inside slice |
-| `PrimaryVertexVisibleEnergyFraction` | Energy of primary vertex relative to total |
-
----
-
-## 📘 PDG Code Reference
-
-Use this [PDG table](https://pdg.lbl.gov/2007/reviews/montecarlorpp.pdf) to interpret `PDG` values.  
 Examples:
-- Muon: `13`
-- Anti-muon: `-13`
-- Proton: `2212`
-- Neutron: `2112`
 
----
+- `RecoTrackPrimaryParticlePDG`
+- `RecoTrackPrimaryParticleIsPrimary`
+- `RecoTrackPrimaryParticleTrueMomentum`
+- `RecoTrackPrimaryParticleTruePositionStart`
+- `RecoTrackPrimaryParticleTruePositionEnd`
+- `RecoTrackPrimaryParticleTrueTrackLength`
+- `RecoTrackPrimaryParticleTrueTrackLengthIgnoreY`
+- `RecoTrackPrimaryParticleTrueTrackLengthInTMS`
+- `RecoTrackPrimaryParticleTrueMomentumEnteringTMS`
+- `RecoTrackPrimaryParticleTrueMomentumLeavingTMS`
+- `RecoTrackPrimaryParticleTruePositionEnteringTMS`
+- `RecoTrackPrimaryParticleTruePositionLeavingTMS`
+- `RecoTrackPrimaryParticleTruePositionLeavingLAr`
+- `RecoTrackPrimaryParticleTrueMomentumLeavingLAr`
+- `RecoTrackPrimaryParticleTMSFiducialStart/Touch/End`
+- `RecoTrackPrimaryParticleLArFiducialStart/Touch/End`
+- `RecoTrackPrimaryParticleVtxId`
+- `RecoTrackPrimaryParticleVtxFiducialCut`
+- `RecoTrackPrimaryParticleVtxShellEnergyCut`
+- `RecoTrackPrimaryParticleVtxNDPhysicsCut`
+- `RecoTrackSecondaryParticlePDG`
+- `RecoTrackSecondaryParticleIsPrimary`
+- `RecoTrackSecondaryParticleTrueMomentum`
+- `RecoTrackSecondaryParticleTruePositionStart`
+- `RecoTrackSecondaryParticleTruePositionEnd`
 
-## 🔬 Truth Hits (Advanced Use)
+Use these branches when you want the true reconstructed particle summary for each reco track. Use `RecoTrackPrimaryParticleIndex` / `RecoTrackSecondaryParticleIndex` plus [`Truth_Spill`](Truth_Spill) when you need the full particle record or stable particle/vertex provenance.
 
-The tree includes detailed truth info for every hit:
-- Hit positions, energies, PE counts, timing
-- Associated true particles, bar/plane/view IDs
+## True-hit debugging branches
 
-Useful for validation, overlay studies, and time-slicing tuning.
+`Truth_Info` also includes detailed true-hit and reco-hit debugging branches. These are useful for detector-simulation validation, time-slicer studies, and debugging hit-level truth matching.
 
-📎 See `TrueHit*` and `TrueNonTMSHit*` branches in the full tree.
+Examples include:
 
----
+- `NTrueHits`
+- `TrueHitX`, `TrueHitY`, `TrueHitZ`, `TrueHitT`, `TrueHitE`
+- `TrueHitPE`, `TrueHitPEAfterFibers`, `TrueHitPEAfterFibersLongPath`, `TrueHitPEAfterFibersShortPath`
+- `TrueNTrueParticles`
+- `TrueLeptonicEnergy`, `TrueHadronicEnergy`
+- `TrueRecoHitX`, `TrueRecoHitY`, `TrueRecoHitZ`, `TrueRecoHitT`, `TrueRecoHitE`
+- `TrueRecoHitTrackX`, `TrueRecoHitTrackY`
+- `TrueRecoHitTrackXUncertainty`, `TrueRecoHitTrackYUncertainty`
+- `TrueRecoHitPE`, `TrueRecoHitEVis`, `TrueRecoHitIsPedSupped`
+- `TrueHitBar`, `TrueHitPlane`, `TrueHitView`
+
+## PDG reference
+
+Useful PDG codes:
+
+- muon: `13`
+- anti-muon: `-13`
+- proton: `2212`
+- neutron: `2112`
+
+For full PDG references, use the [Particle Data Group](https://pdg.lbl.gov/).

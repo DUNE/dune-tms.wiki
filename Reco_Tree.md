@@ -1,97 +1,105 @@
 # `Reco_Tree` TTree
 
-The `Reco_Tree` contains **reconstructed track-level and hit-level** information produced from the TMS detector simulation and reconstruction chain. It is indexed entry-by-entry with `Truth_Info` and `Line_Candidates`.
+Last revised: 2026-06-15
 
-This tree is the primary output for analysis of:
-- Reconstructed muon tracks
-- Hit distributions and clusters
-- Kalman-based fit positions
-- Energy and length estimates
+`Reco_Tree` is the main reconstructed-track output tree. It stores reconstructed TMS tracks, reconstructed track-hit information, range/momentum/charge estimates, Kalman information, and time-slice boundaries.
 
-⚠️**Important note** - Length is actually areal density, which is density times distance traveled, in g/cm^2.
+Branch names and shapes below were checked against [`src/TMS_TreeWriter.cpp`](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp).
 
----
+For truth matching, use [`Truth_Info`](Truth_Info) as the bridge to authoritative particle/vertex truth in [`Truth_Spill`](Truth_Spill).
 
-## 🗂️ Event and Slice Metadata
+## Entry alignment
 
-| Branch | Description |
-|--------|-------------|
-| `EventNo` | Global event number |
-| `SpillNo` | Beam spill identifier |
-| `SliceNo` | Index of the reconstructed time slice within the spill |
-| `TimeSliceStartTime` | Start time (ns) of the slice |
-| `TimeSliceEndTime` | End time of the slice |
+`Reco_Tree` is filled with `Truth_Info` and `Line_Candidates` for reconstructed events/time slices.
 
----
+One entry may contain multiple reconstructed tracks:
 
-## 🚶 Reconstructed Tracks
+```text
+nTracks = number of reconstructed tracks in this entry/slice
+```
 
-Each entry in this tree corresponds to one reconstructed slice, which may contain multiple tracks.
+## Event and slice metadata
 
-| Branch | Description |
-|--------|-------------|
-| `nTracks` | Number of reconstructed tracks in this slice |
-| `nHits[nTracks]` | Number of hits assigned to each track |
-| `Length[nTracks]` | Reconstructed projected track areal density |
-| `Length_3D[nTracks]` | Reconstructed 3D track areal density |
-| `Charge[nTracks]` | Reconstructed track charge (sign) |
-| `Momentum[nTracks]` | Momentum estimate (MeV) |
-| `EnergyRange[nTracks]` | Energy estimated from range |
-| `EnergyDeposit[nTracks]` | Total energy deposited along the track |
+| Branch | Meaning |
+| --- | --- |
+| `EventNo` | Event number |
+| `SliceNo` | Time-slice number within the spill/event |
+| `SpillNo` | Spill number |
+| `RunNo` | Normalized run number |
+| `TimeSliceStartTime` | Start time of the reconstructed time slice |
+| `TimeSliceEndTime` | End time of the reconstructed time slice |
 
----
+## Reconstructed-track counts
 
-## 🧭 Track Geometry and Direction
+| Branch | Meaning |
+| --- | --- |
+| `nTracks` | Number of reconstructed tracks in this entry |
+| `nHits[nTracks]` | Number of hits assigned to each reconstructed track |
 
-| Branch | Description |
-|--------|-------------|
-| `StartPos[nTracks][3]` | Reconstructed start position (X, Y, Z) |
-| `EndPos[nTracks][3]` | Reconstructed end position |
-| `StartDirection[nTracks][3]` | Unit vector of initial direction |
-| `Direction[nTracks][3]` | Average or global direction vector |
-| `EndDirection[nTracks][3]` | Unit vector of final direction |
+## Track positions and directions
 
----
+| Branch | Shape | Meaning |
+| --- | --- | --- |
+| `StartPos` | `[nTracks][4]` | Reconstructed track start four-position-like array |
+| `EndPos` | `[nTracks][4]` | Reconstructed track end four-position-like array |
+| `StartDirection` | `[nTracks][3]` | Reconstructed start direction |
+| `EndDirection` | `[nTracks][3]` | Reconstructed end direction |
 
-## 📍 Hit Information
+Note: older docs sometimes described `StartPos` and `EndPos` as `[3]`; the current writer uses `[4]`.
 
-| Branch | Description |
-|--------|-------------|
-| `TrackHitPos[nTracks][200][3]` | Position (X, Y, Z) of each hit in the track |
-| `TrackHitEnergies[nTracks][200]` | Energy deposited at each hit point |
+## Track energy, momentum, length, and charge
 
----
+| Branch | Shape | Meaning |
+| --- | --- | --- |
+| `EnergyRange` | `[nTracks]` | Energy estimate from range |
+| `EnergyDeposit` | `[nTracks]` | Energy deposited along the reconstructed track |
+| `Momentum` | `[nTracks]` | Momentum estimate |
+| `Length` | `[nTracks]` | Reconstructed projected areal density, not plain geometric length |
+| `Length_3D` | `[nTracks]` | Reconstructed 3D areal density |
+| `Charge` | `[nTracks]` | Reconstructed charge sign |
+| `Charge_Kalman` | `[nTracks]` | Charge estimate from Kalman fit |
+| `Charge_Kalman_curvature` | `[nTracks]` | Charge estimate from Kalman curvature |
+| `Chi2_minus` | `[nTracks]` | Kalman/charge fit chi-squared for negative-charge hypothesis |
+| `Chi2_plus` | `[nTracks]` | Kalman/charge fit chi-squared for positive-charge hypothesis |
 
-## 🔁 Kalman Filter Track Fit
+Important: `Length` and `Length_3D` are areal-density-like quantities in `g/cm^2`, not simply distances in mm.
 
-Kalman filtering is used to iteratively refine track fits across planes and modules.
+## Track-hit information
 
-| Branch | Description |
-|--------|-------------|
-| `nKalmanNodes[nTracks]` | Number of Kalman fit nodes for the track |
-| `KalmanPos[nTracks][200][3]` | Kalman-smoothed position estimates (X, Y, Z) |
-| `KalmanTruePos[nTracks][200][3]` | If available: matched truth positions at Kalman nodes (for validation) |
+| Branch | Shape | Meaning |
+| --- | --- | --- |
+| `TrackHitPos` | `[nTracks][200][4]` | Reconstructed hit positions for each track |
+| `TrackHitEnergies` | `[nTracks][200]` | Reconstructed hit energies for each track |
+| `TrackHitBarType` | `[nTracks][200]` | Bar/view/type information for each track hit |
 
----
+Note: older docs sometimes described `TrackHitPos` as `[3]`; the current writer uses `[4]`.
 
-## 🧱 Track-Plane Mapping
+## Kalman information
 
-These branches store bar/view/plane associations for track start, end, and all Kalman nodes.  
-Each `[3]` corresponds to bar, view, and plane.
+| Branch | Shape | Meaning |
+| --- | --- | --- |
+| `nKalmanNodes` | `[nTracks]` | Number of Kalman nodes for each track |
+| `KalmanPos` | `[nTracks][200][3]` | Kalman-smoothed position estimates |
+| `KalmanPos_plus_chi2` | `[nTracks][200][4]` | Kalman positions/diagnostics for positive-charge hypothesis |
+| `KalmanPos_minus_chi2` | `[nTracks][200][4]` | Kalman positions/diagnostics for negative-charge hypothesis |
+| `KalmanTruePos` | `[nTracks][200][3]` | Truth-matched positions at Kalman nodes, for validation/debugging |
 
-| Branch | Description |
-|--------|-------------|
-| `RecoTrackKalmanFirstPlaneBarView[nTracks][3]` | Bar/view/plane of first Kalman node |
-| `RecoTrackKalmanLastPlaneBarView[nTracks][3]` | Same for last Kalman node |
-| `RecoTrackKalmanPlaneBarView[nTracks][200][3]` | Bar/view/plane at each Kalman node |
-| `RecoTrackKalmanFirstPlaneBarViewTrue[nTracks][3]` | Truth-matched first Kalman bar/view/plane |
-| `RecoTrackKalmanLastPlaneBarViewTrue[nTracks][3]` | Truth-matched last Kalman node |
-| `RecoTrackKalmanPlaneBarViewTrue[nTracks][200][3]` | Truth-matched values per node (for debugging/truth comparison) |
+## Kalman bar/view/plane mapping
 
----
+Each `[3]` stores bar/view/plane-style indices.
 
-## 📌 Notes
+| Branch | Shape | Meaning |
+| --- | --- | --- |
+| `RecoTrackKalmanFirstPlaneBarView` | `[nTracks][3]` | Bar/view/plane at first Kalman node |
+| `RecoTrackKalmanLastPlaneBarView` | `[nTracks][3]` | Bar/view/plane at last Kalman node |
+| `RecoTrackKalmanPlaneBarView` | `[nTracks][200][3]` | Bar/view/plane at each Kalman node |
+| `RecoTrackKalmanFirstPlaneBarViewTrue` | `[nTracks][3]` | Truth-matched bar/view/plane at first Kalman node |
+| `RecoTrackKalmanLastPlaneBarViewTrue` | `[nTracks][3]` | Truth-matched bar/view/plane at last Kalman node |
+| `RecoTrackKalmanPlaneBarViewTrue` | `[nTracks][200][3]` | Truth-matched bar/view/plane at each Kalman node |
 
-- Use in conjunction with `Truth_Info` to evaluate track truth-matching, energy reconstruction, and pileup rejection.
+## Related trees
 
----
+- [`Truth_Info`](Truth_Info): reco-to-truth matching and slice-level truth summaries
+- [`Truth_Spill`](Truth_Spill): authoritative particle and vertex truth
+- [`Line_Candidates`](Line_Candidates): Hough lines, per-view candidates, clusters, and lower-level reco debugging information
+- [`Metadata`](Metadata): geometry/version information
