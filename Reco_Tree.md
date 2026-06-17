@@ -1,6 +1,6 @@
 # `Reco_Tree` TTree
 
-Last revised: 2026-06-15
+Last revised: 2026-06-16
 
 `Reco_Tree` is the main reconstructed-track output tree. It stores reconstructed TMS tracks, reconstructed track-hit information, range/momentum/charge estimates, Kalman information, and time-slice boundaries.
 
@@ -29,6 +29,8 @@ nTracks = number of reconstructed tracks in this entry/slice
 | `TimeSliceStartTime` | Start time of the reconstructed time slice |
 | `TimeSliceEndTime` | End time of the reconstructed time slice |
 
+These two branches are the explicit slice-level timing fields in `Reco_Tree`.
+
 ## Reconstructed-track counts
 
 | Branch | Meaning |
@@ -40,10 +42,12 @@ nTracks = number of reconstructed tracks in this entry/slice
 
 | Branch | Shape | Meaning |
 | --- | --- | --- |
-| `StartPos` | `[nTracks][4]` | Reconstructed track start four-position-like array |
-| `EndPos` | `[nTracks][4]` | Reconstructed track end four-position-like array |
+| `StartPos` | `[nTracks][4]` | Reconstructed track start four-position array `[x, y, z, t]` |
+| `EndPos` | `[nTracks][4]` | Reconstructed track end four-position array `[x, y, z, t]` |
 | `StartDirection` | `[nTracks][3]` | Reconstructed start direction |
 | `EndDirection` | `[nTracks][3]` | Reconstructed end direction |
+
+For `StartPos` and `EndPos`, the time coordinate is the 4th component: `[...,3] = t`.
 
 Note: older docs sometimes described `StartPos` and `EndPos` as `[3]`; the current writer uses `[4]`.
 
@@ -68,9 +72,12 @@ Important: `Length` and `Length_3D` are areal-density-like quantities in `g/cm^2
 
 | Branch | Shape | Meaning |
 | --- | --- | --- |
-| `TrackHitPos` | `[nTracks][200][4]` | Reconstructed hit positions for each track |
+| `TrackHitPos` | `[nTracks][200][4]` | Reconstructed hit positions for each track, stored as `[x, y, z, t]` |
 | `TrackHitEnergies` | `[nTracks][200]` | Reconstructed hit energies for each track |
 | `TrackHitBarType` | `[nTracks][200]` | Bar/view/type information for each track hit |
+
+For `TrackHitPos`, the time coordinate is the 4th component: `TrackHitPos[track][hit][3] = t`.
+There is no separate per-hit `TrackHitTime` branch in `Reco_Tree`; the hit time is packed into `TrackHitPos`.
 
 Note: older docs sometimes described `TrackHitPos` as `[3]`; the current writer uses `[4]`.
 
@@ -79,10 +86,12 @@ Note: older docs sometimes described `TrackHitPos` as `[3]`; the current writer 
 | Branch | Shape | Meaning |
 | --- | --- | --- |
 | `nKalmanNodes` | `[nTracks]` | Number of Kalman nodes for each track |
-| `KalmanPos` | `[nTracks][200][3]` | Kalman-smoothed position estimates |
+| `KalmanPos` | `[nTracks][200][3]` | Kalman-smoothed position estimates `[x, y, z]` |
 | `KalmanPos_plus_chi2` | `[nTracks][200][4]` | Kalman positions/diagnostics for positive-charge hypothesis |
 | `KalmanPos_minus_chi2` | `[nTracks][200][4]` | Kalman positions/diagnostics for negative-charge hypothesis |
 | `KalmanTruePos` | `[nTracks][200][3]` | Truth-matched positions at Kalman nodes, for validation/debugging |
+
+`KalmanPos` and `KalmanTruePos` do not carry a time component; they are 3-position arrays.
 
 ## Kalman bar/view/plane mapping
 

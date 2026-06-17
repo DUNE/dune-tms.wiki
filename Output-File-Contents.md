@@ -1,6 +1,6 @@
 # Output File Contents
 
-Last revised: 2026-06-15
+Last revised: 2026-06-16
 
 This page summarizes the ROOT trees written by `dune-tms` reconstruction output. Branch names below were checked against [`src/TMS_TreeWriter.cpp`](https://github.com/DUNE/dune-tms/blob/main/src/TMS_TreeWriter.cpp).
 
@@ -12,6 +12,8 @@ This page summarizes the ROOT trees written by `dune-tms` reconstruction output.
 - energies and momenta: usually MeV
 - 4-vectors: usually `[x, y, z, t]` for positions and `[px, py, pz, E]` for momenta
 - track `Length` / `Length_3D`: areal density, not plain geometric length, in `g/cm^2`
+
+In `Reco_Tree`, time appears explicitly in `TimeSliceStartTime` and `TimeSliceEndTime`, and implicitly as the 4th component of the stored four-position arrays such as `StartPos`, `EndPos`, and `TrackHitPos`.
 
 Some timing branches come from different parts of the reconstruction/readout chain. Check the producing code if exact timing units matter for a precision study.
 
