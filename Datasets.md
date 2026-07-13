@@ -4,7 +4,7 @@ This page is a TMS-oriented guide to finding useful production files. For the au
 
 - [ND Production Samples](https://github.com/DUNE/ND_Production/wiki/Production-Samples)
 
-If you have questions about specific files, try to see if it's in MetaCat. For example, [this file](https://metacat.fnal.gov:9443/dune_meta_prod/app/gui/show_file?fid=AMm2cZBHT2Ws9Wce) is genie tune `AR23_20i_00_000` using geometry version `nd_hall_with_lar_tms_sand_drift1_v2026.03.06.gdml`.
+If you have questions about specific files, try to see if they're in MetaCat. For example, [this file](https://metacat.fnal.gov:9443/dune_meta_prod/app/gui/show_file?fid=AMm2cZBHT2Ws9Wce) is genie tune `AR23_20i_00_000` using geometry version `nd_hall_with_lar_tms_sand_drift1_v2026.03.06.gdml`.
 
 The notes below are meant to answer the practical TMS question: "Which files are useful if I want to run or test `dune-tms` locally?"
 
