@@ -267,13 +267,16 @@ python FDvsND_newgeo_FV_width_recent.py
 
 Check the plot landed in `$ACCEP_OUT/plot_recent/`, the histograms in
 `$ACCEP_OUT/finalhistograms/`.
+[Frac_Enu_0.05_newgeo_FV_width.pdf](https://github.com/user-attachments/files/31850431/Frac_Enu_0.05_newgeo_FV_width.pdf)
+![alt](url)
 
 ---
 
 ## Things to watch
 
 * **Binning must match across steps.** `EV_BINS` / `TWOD_BIN` in step 0 and
-  `BIN_EDGES` / `N_BINS` in step 2 are used to look up histograms by name and to
+  `BIN_E
+DGES` / `N_BINS` in step 2 are used to look up histograms by name and to
   index the ND maps with FD bin numbers. Step 3 stops with an explicit error if
   they disagree. Change them together and re-run steps 0 and 2.
 * **With `dune_plot_style` loaded, TH1 draw options need `"HIST"`.** A bare
