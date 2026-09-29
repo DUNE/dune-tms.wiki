@@ -12,7 +12,7 @@ If you are new, start with the first-run path below. If you are changing code, u
 | Install/build on GPVMs, SL7, or locally | [Software Installation and Dependencies](Software-Installation-and-Dependencies) |
 | Find useful input/output files | [Datasets](Datasets) |
 | Get quick answers / troubleshooting pointers | [FAQ](FAQ) |
-| Making a new release | [Making a New Release](Making-a-New-Release) |
+| Make a new release | [Making a New Release](Making-a-New-Release) |
 
 ## Simulation and reconstruction overview
 
