@@ -51,6 +51,18 @@ v0.6.0-rc2
 
 Use the same version/tag naming convention as recent releases.
 
+### Updating the config file
+
+The version number is metadata in the output file. Make sure you update `config/TMS_Default_Config.toml` with the version number. Eg. 
+
+```toml
+[Meta]
+  [Meta.Version]
+    Major = 1
+    Minor = 1
+    Patch = 0
+```
+
 ## 3. Tag the release candidate
 
 Update your local repository and make sure you are tagging the intended commit on `main`:
@@ -169,6 +181,7 @@ Before considering the release complete:
 - [ ] CI/tests on `main` pass
 - [ ] `CHANGELOG.md` has been checked against changes since the previous release
 - [ ] Missing changelog entries have been added
+- [ ] Version number updated in `config/TMS_Default_Config.toml`
 - [ ] Release candidate tag (`vX.Y.Z-rcN`) has been created
 - [ ] Release candidate has passed final validation
 - [ ] Any RC fixes went through `main` and a new RC was created
