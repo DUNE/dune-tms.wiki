@@ -35,7 +35,7 @@ See [[Validation Plots]]
 
 If you encounter issues or need to debug the code, consider using `gdb`. To use it:
 
-1. Start `gdb` by running `gdb ConvertToTMSTree.exe`.
+1. Start `gdb` by running `/usr/bin/gdb ConvertToTMSTree.exe`.
 2. Run the executable with a file using `r <file>`.
 3. Use `bt` for backtraces and other commands as needed (e.g., set breakpoints, read memory).
 4. If the code is stuck in an infinite loop, use `ctrl-c` to stop it, then resume with `c`. Repeat until you've isolated the issue.
