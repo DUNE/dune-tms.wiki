@@ -1,14 +1,15 @@
 # **Running Validation Scripts**
 
-The validation scripts are currently being developed on the `kleykamp_validation` branch. To use them:
+The validation scripts were developed on the `kleykamp_validation` branch, and have been now merged into `main`. To use them:
 
-0. Setup the `kleykamp_validation` branch of dune-tms according to [[Software Installation and Dependencies]]
-1. Navigate to the `scripts/Validation` directory.
-2. Run `setup.sh` to set up DUNE plotting utilities.
-3. Execute `run_validation.sh` with the following arguments:
+0. Navigate to the `scripts/Validation` directory.
+1. Run `setup.sh` to set up DUNE plotting utilities.
+2. Execute `run_validation.sh` with the following arguments:
 ```bash
 ./run_validation.sh <input tmsreco.root file> <n events> <n event displays>
 ```
+
+To read the `Cluster3D` trees, you must pass the flag `--cluster3d` to the validation script as `./run_validation.sh --cluster3d ...`.
 
 Upon completion, the output will be stored in a directory structured like this:
 
